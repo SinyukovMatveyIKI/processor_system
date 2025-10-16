@@ -1,0 +1,692 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/RISC-V/RISC-V_processor_git1/simulation/modelsim
+valu
+Z1 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
+Z2 DXx4 work 15 alu_opcodes_pkg 0 22 W]nPXE8LeHS4NnO955Wll2
+Z3 !s110 1760628024
+!i10b 1
+!s100 CRTT]zP6V[Uzh?M7m^BES0
+I;Bg3k_cJCdzOV[k`?SUS20
+Z4 VDg1SIo80bB@j0V0VzS_@n1
+!s105 alu_sv_unit
+S1
+R0
+w1760543714
+8C:/RISC-V/RISC-V_processor_git1/alu.sv
+FC:/RISC-V/RISC-V_processor_git1/alu.sv
+L0 1
+Z5 OV;L;10.5b;63
+r1
+!s85 0
+31
+Z6 !s108 1760628024.000000
+!s107 C:/RISC-V/RISC-V_processor_git1/alu.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/alu.sv|
+!i113 1
+Z7 o-sv -work work
+Z8 !s92 -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1
+Z9 tCvgOpt 0
+Xalu_opcodes_pkg
+R1
+R3
+!i10b 1
+!s100 >E[YBcSP;OB2W9mJ@zmbn2
+IW]nPXE8LeHS4NnO955Wll2
+VW]nPXE8LeHS4NnO955Wll2
+S1
+R0
+w1759421822
+8C:/RISC-V/RISC-V_processor_git1/alu_opcodes_pkg.sv
+FC:/RISC-V/RISC-V_processor_git1/alu_opcodes_pkg.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/RISC-V/RISC-V_processor_git1/alu_opcodes_pkg.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/alu_opcodes_pkg.sv|
+!i113 1
+R7
+R8
+R9
+vbluster
+R1
+Z10 !s110 1760628022
+!i10b 1
+!s100 VJMSoQIo8n^ez2WgYVAz;1
+IUEl<`ZB`U1MAnz0R_e5eN1
+R4
+!s105 bluster_sv_unit
+S1
+R0
+w1760626291
+8C:/RISC-V/RISC-V_processor_git1/bluster.sv
+FC:/RISC-V/RISC-V_processor_git1/bluster.sv
+L0 1
+R5
+r1
+!s85 0
+31
+Z11 !s108 1760628022.000000
+!s107 C:/RISC-V/RISC-V_processor_git1/bluster.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/bluster.sv|
+!i113 1
+R7
+R8
+R9
+vcsr_controller
+R1
+Z12 DXx4 work 7 csr_pkg 0 22 ;N[3KWYL^W:PM8Z6TAZVM1
+R3
+!i10b 1
+!s100 52Da<dd8g;O>Tm<^F:Rh51
+IzUaS1e6noK:17eON^PB>J3
+R4
+!s105 csr_controller_sv_unit
+S1
+R0
+w1760543877
+8C:/RISC-V/RISC-V_processor_git1/csr_controller.sv
+FC:/RISC-V/RISC-V_processor_git1/csr_controller.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/RISC-V/RISC-V_processor_git1/csr_controller.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/csr_controller.sv|
+!i113 1
+R7
+R8
+R9
+Xcsr_pkg
+R1
+R3
+!i10b 1
+!s100 fSn9224g:kW0ASUTd5>m22
+I;N[3KWYL^W:PM8Z6TAZVM1
+V;N[3KWYL^W:PM8Z6TAZVM1
+S1
+R0
+w1758629946
+8C:/RISC-V/RISC-V_processor_git1/csr_pkg.sv
+FC:/RISC-V/RISC-V_processor_git1/csr_pkg.sv
+L0 1
+R5
+r1
+!s85 0
+31
+Z13 !s108 1760628023.000000
+!s107 C:/RISC-V/RISC-V_processor_git1/csr_pkg.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/csr_pkg.sv|
+!i113 1
+R7
+R8
+R9
+vdata_mem
+R1
+DXx4 work 10 memory_pkg 0 22 :6ka;7_Eb8]YiT5]X>`iQ3
+R3
+!i10b 1
+!s100 YEk?YKl=3XJInj_`de9RO0
+IC<zDW0jEz3moJY_ZTLgn`1
+R4
+!s105 data_mem_sv_unit
+S1
+R0
+w1760543979
+8C:/RISC-V/RISC-V_processor_git1/data_mem.sv
+FC:/RISC-V/RISC-V_processor_git1/data_mem.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/RISC-V/RISC-V_processor_git1/data_mem.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/data_mem.sv|
+!i113 1
+R7
+R8
+R9
+vdecoder
+R1
+R2
+R12
+Z14 DXx4 work 9 riscv_pkg 0 22 Re_0KZ29N75bRCDQTMhb81
+R3
+!i10b 1
+!s100 GiQ9DOl33@@8_cNKN8ANY0
+IP;5VjaDPihTY7Q;z<7gn23
+R4
+!s105 decoder_sv_unit
+S1
+R0
+w1760543989
+8C:/RISC-V/RISC-V_processor_git1/decoder.sv
+FC:/RISC-V/RISC-V_processor_git1/decoder.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/RISC-V/RISC-V_processor_git1/decoder.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/decoder.sv|
+!i113 1
+R7
+R8
+R9
+Xfilenames_pkg
+R1
+Z15 !s110 1760628023
+!i10b 1
+!s100 VGz1[`EPP:YVf9JPP=`ZI3
+ICP6l]3UWBHOSO3^Xi4LI63
+VCP6l]3UWBHOSO3^Xi4LI63
+S1
+R0
+w1760544077
+8C:/RISC-V/RISC-V_processor_git1/filenames_pkg.sv
+FC:/RISC-V/RISC-V_processor_git1/filenames_pkg.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R13
+!s107 C:/RISC-V/RISC-V_processor_git1/filenames_pkg.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/filenames_pkg.sv|
+!i113 1
+R7
+R8
+R9
+vfulladder
+R1
+R15
+!i10b 1
+!s100 1;9Hn7@JWnT3>f8JOooSR1
+IO3`Mdb`fi`Y82cDZ<`3BQ0
+R4
+!s105 fulladder_sv_unit
+S1
+R0
+w1759419470
+8C:/RISC-V/RISC-V_processor_git1/fulladder.sv
+FC:/RISC-V/RISC-V_processor_git1/fulladder.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R13
+!s107 C:/RISC-V/RISC-V_processor_git1/fulladder.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/fulladder.sv|
+!i113 1
+R7
+R8
+R9
+vfulladder32
+R1
+R15
+!i10b 1
+!s100 66?BYJID@LP0Vl=k8SNbd1
+I[:=^KQlgfKBbSCTHK7MAo2
+R4
+!s105 fulladder32_sv_unit
+S1
+R0
+w1759419478
+8C:/RISC-V/RISC-V_processor_git1/fulladder32.sv
+FC:/RISC-V/RISC-V_processor_git1/fulladder32.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R13
+!s107 C:/RISC-V/RISC-V_processor_git1/fulladder32.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/fulladder32.sv|
+!i113 1
+R7
+R8
+R9
+vhex_digits
+R1
+R15
+!i10b 1
+!s100 OOIVbg9]EhSaY[H_mnEcT1
+IQ=IR^k6MN3m^]2zORCXGe2
+R4
+!s105 hex_digits_sv_unit
+S1
+R0
+w1760544308
+8C:/RISC-V/RISC-V_processor_git1/hex_digits.sv
+FC:/RISC-V/RISC-V_processor_git1/hex_digits.sv
+L0 2
+R5
+r1
+!s85 0
+31
+R13
+!s107 C:/RISC-V/RISC-V_processor_git1/hex_digits.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/hex_digits.sv|
+!i113 1
+R7
+R8
+R9
+vhex_sb_ctrl
+R1
+R15
+!i10b 1
+!s100 :KKhSgV;`W5`49Ia8H2>Y1
+INz0IQYA`k72X@6imRU<U;0
+R4
+!s105 hex_sb_ctrl_sv_unit
+S1
+R0
+w1760544567
+8C:/RISC-V/RISC-V_processor_git1/hex_sb_ctrl.sv
+FC:/RISC-V/RISC-V_processor_git1/hex_sb_ctrl.sv
+L0 2
+R5
+r1
+!s85 0
+31
+R13
+!s107 C:/RISC-V/RISC-V_processor_git1/hex_sb_ctrl.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/hex_sb_ctrl.sv|
+!i113 1
+R7
+R8
+R9
+vinstr_mem
+R1
+DXx4 work 13 filenames_pkg 0 22 CP6l]3UWBHOSO3^Xi4LI63
+R3
+!i10b 1
+!s100 zmATmlFOJM<izcb4zJNN73
+IKX3FPcl_1E=B69FKLTLXg2
+R4
+!s105 instr_mem_sv_unit
+S1
+R0
+w1760606965
+8C:/RISC-V/RISC-V_processor_git1/instr_mem.sv
+FC:/RISC-V/RISC-V_processor_git1/instr_mem.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/RISC-V/RISC-V_processor_git1/instr_mem.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/instr_mem.sv|
+!i113 1
+R7
+R8
+R9
+vinterrupt_controller
+R1
+R15
+!i10b 1
+!s100 Dg5O<5?1IY7jA2R;N351@1
+Ij0<idkeD@<QVL:z710Ezh2
+R4
+!s105 interrupt_controller_sv_unit
+S1
+R0
+w1760028422
+8C:/RISC-V/RISC-V_processor_git1/interrupt_controller.sv
+FC:/RISC-V/RISC-V_processor_git1/interrupt_controller.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R13
+!s107 C:/RISC-V/RISC-V_processor_git1/interrupt_controller.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/interrupt_controller.sv|
+!i113 1
+R7
+R8
+R9
+vlsu
+R1
+R2
+R12
+R14
+R3
+!i10b 1
+!s100 17eQm7]7J]59Y2Un0R6TV1
+IQb=7G^c?bTiML=<@EOJ[Y0
+R4
+!s105 lsu_sv_unit
+S1
+R0
+w1760544770
+8C:/RISC-V/RISC-V_processor_git1/lsu.sv
+FC:/RISC-V/RISC-V_processor_git1/lsu.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/RISC-V/RISC-V_processor_git1/lsu.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/lsu.sv|
+!i113 1
+R7
+R8
+R9
+Xmemory_pkg
+R1
+R15
+!i10b 1
+!s100 cE=F:OP<QQi>a`H`T0Mn02
+I:6ka;7_Eb8]YiT5]X>`iQ3
+V:6ka;7_Eb8]YiT5]X>`iQ3
+S1
+R0
+w1760010015
+8C:/RISC-V/RISC-V_processor_git1/memory_pkg.sv
+FC:/RISC-V/RISC-V_processor_git1/memory_pkg.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R13
+!s107 C:/RISC-V/RISC-V_processor_git1/memory_pkg.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/memory_pkg.sv|
+!i113 1
+R7
+R8
+R9
+vprocessor_core
+R1
+R15
+!i10b 1
+!s100 gmLDBQW4dfJc?^=`kEXeG2
+IeYmB;eLmQHR;l48bI2IfK2
+R4
+!s105 processor_core_sv_unit
+S1
+R0
+w1760545550
+8C:/RISC-V/RISC-V_processor_git1/processor_core.sv
+FC:/RISC-V/RISC-V_processor_git1/processor_core.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R13
+!s107 C:/RISC-V/RISC-V_processor_git1/processor_core.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/processor_core.sv|
+!i113 1
+R7
+R8
+R9
+vprocessor_system
+R1
+R15
+!i10b 1
+!s100 z8>f2laAIg_HalgZ=IGKL1
+IikLQkA[Z_GG7n4eZ<:OFU0
+R4
+!s105 processor_system_sv_unit
+S1
+R0
+w1760627373
+8C:/RISC-V/RISC-V_processor_git1/processor_system.sv
+FC:/RISC-V/RISC-V_processor_git1/processor_system.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R13
+!s107 C:/RISC-V/RISC-V_processor_git1/processor_system.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/processor_system.sv|
+!i113 1
+R7
+R8
+R9
+vrf_riscv
+R1
+R15
+!i10b 1
+!s100 U?L@:8bYbDV@R^iMb`7=W1
+IH;YId><F;ZbV8R;OiVNYG0
+R4
+!s105 rf_riscv_sv_unit
+S1
+R0
+w1759422188
+8C:/RISC-V/RISC-V_processor_git1/rf_riscv.sv
+FC:/RISC-V/RISC-V_processor_git1/rf_riscv.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R13
+!s107 C:/RISC-V/RISC-V_processor_git1/rf_riscv.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/rf_riscv.sv|
+!i113 1
+R7
+R8
+R9
+Xriscv_pkg
+R1
+R2
+R12
+R3
+!i10b 1
+!s100 lJCCH>egVHL^Cm5S3<NIS2
+IRe_0KZ29N75bRCDQTMhb81
+VRe_0KZ29N75bRCDQTMhb81
+S1
+R0
+w1760544868
+8C:/RISC-V/RISC-V_processor_git1/riscv_pkg.sv
+FC:/RISC-V/RISC-V_processor_git1/riscv_pkg.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/RISC-V/RISC-V_processor_git1/riscv_pkg.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/riscv_pkg.sv|
+!i113 1
+R7
+R8
+R9
+vtb_processor_system_diagnostic
+R1
+R3
+!i10b 1
+!s100 08D=hZ:D=Dhk^0W@ELa>;2
+IlDhY>NC1I<:;UnS^d:93_1
+R4
+!s105 tb_processor_system_diagnostic_sv_unit
+S1
+R0
+w1760622355
+8C:/RISC-V/RISC-V_processor_git1/tb_processor_system_diagnostic.sv
+FC:/RISC-V/RISC-V_processor_git1/tb_processor_system_diagnostic.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/RISC-V/RISC-V_processor_git1/tb_processor_system_diagnostic.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/tb_processor_system_diagnostic.sv|
+!i113 1
+R7
+R8
+R9
+vuart_rx_sb_ctrl
+R1
+R15
+!i10b 1
+!s100 3OLn9dm>E9T:W6X5UKRC[1
+IY[jBnQHKgTgdT[R=QYMnT0
+R4
+!s105 uart_rx_sb_ctrl_sv_unit
+S1
+R0
+w1760545131
+8C:/RISC-V/RISC-V_processor_git1/uart_rx_sb_ctrl.sv
+FC:/RISC-V/RISC-V_processor_git1/uart_rx_sb_ctrl.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R13
+!s107 C:/RISC-V/RISC-V_processor_git1/uart_rx_sb_ctrl.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/uart_rx_sb_ctrl.sv|
+!i113 1
+R7
+R8
+R9
+vuart_rx_working
+R1
+R15
+!i10b 1
+!s100 :Qh:9V@iJn=:`>7jb[:MA0
+I6P3j7LgYzIMHV8Sf=UXjZ1
+R4
+!s105 uart_rx_working_sv_unit
+S1
+R0
+w1760002843
+8C:/RISC-V/RISC-V_processor_git1/uart_rx_working.sv
+FC:/RISC-V/RISC-V_processor_git1/uart_rx_working.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R13
+!s107 C:/RISC-V/RISC-V_processor_git1/uart_rx_working.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/uart_rx_working.sv|
+!i113 1
+R7
+R8
+R9
+vuart_rx_working_wrapper
+R1
+R10
+!i10b 1
+!s100 ]LT55gO[>]MUhkg`4Hm1e3
+IOze;0jXnie`OTm^dQ:zGS0
+R4
+!s105 uart_rx_working_wrapper_sv_unit
+S1
+R0
+w1760516665
+8C:/RISC-V/RISC-V_processor_git1/uart_rx_working_wrapper.sv
+FC:/RISC-V/RISC-V_processor_git1/uart_rx_working_wrapper.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R11
+!s107 C:/RISC-V/RISC-V_processor_git1/uart_rx_working_wrapper.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/uart_rx_working_wrapper.sv|
+!i113 1
+R7
+R8
+R9
+vuart_tx_sb_ctrl
+R1
+R10
+!i10b 1
+!s100 @;bEH@c@V73`mF2=:d=;_0
+I4fTTfo^]nD9am6TKOYbAb2
+R4
+!s105 uart_tx_sb_ctrl_sv_unit
+S1
+R0
+w1760627405
+8C:/RISC-V/RISC-V_processor_git1/uart_tx_sb_ctrl.sv
+FC:/RISC-V/RISC-V_processor_git1/uart_tx_sb_ctrl.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R11
+!s107 C:/RISC-V/RISC-V_processor_git1/uart_tx_sb_ctrl.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/uart_tx_sb_ctrl.sv|
+!i113 1
+R7
+R8
+R9
+vuart_tx_working
+R1
+R10
+!i10b 1
+!s100 8FTLUANBdhKl0d=znNL973
+IMYKcBVM_4:YENSFN;>Ua^1
+R4
+!s105 uart_tx_working_sv_unit
+S1
+R0
+w1760545192
+8C:/RISC-V/RISC-V_processor_git1/uart_tx_working.sv
+FC:/RISC-V/RISC-V_processor_git1/uart_tx_working.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R11
+!s107 C:/RISC-V/RISC-V_processor_git1/uart_tx_working.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/uart_tx_working.sv|
+!i113 1
+R7
+R8
+R9
+vuart_tx_working_wrapper
+R1
+R10
+!i10b 1
+!s100 GOO>5?RKURL?2;[z8E6_c3
+I2G9Z[P>Y8>oGj:Od;U9fd2
+R4
+!s105 uart_tx_working_wrapper_sv_unit
+S1
+R0
+w1760531047
+8C:/RISC-V/RISC-V_processor_git1/uart_tx_working_wrapper.sv
+FC:/RISC-V/RISC-V_processor_git1/uart_tx_working_wrapper.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R11
+!s107 C:/RISC-V/RISC-V_processor_git1/uart_tx_working_wrapper.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/RISC-V/RISC-V_processor_git1|C:/RISC-V/RISC-V_processor_git1/uart_tx_working_wrapper.sv|
+!i113 1
+R7
+R8
+R9

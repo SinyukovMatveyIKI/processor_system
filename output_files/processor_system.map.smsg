@@ -1,0 +1,2 @@
+Info (10281): Verilog HDL Declaration information at bluster.sv(28): object "INIT_MSG" differs only in case from object "init_msg" in the same scope File: C:/RISC-V/RISC-V_processor_git1/bluster.sv Line: 28
+Warning (10268): Verilog HDL information at tb_processor_system.sv(145): always construct contains both blocking and non-blocking assignments File: C:/RISC-V/RISC-V_processor_git1/tb_processor_system.sv Line: 145

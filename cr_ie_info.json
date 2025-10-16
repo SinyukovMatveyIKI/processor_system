@@ -1,0 +1,22 @@
+{
+	"system" : {
+		"platform" : "windows64",
+		"os_name" : "Windows 10",
+		"os_version" : "10.0"
+	},
+	"error" : {
+		"executable" : "quartus_map",
+		"comment" : "not_applicable",
+		"error_message" : "package",
+		"source_file" : "/quartus/synth/vrfx/verific/verilog/veriname.cpp",
+		"line" : "684",
+		"stack_trace" : "\t0x7ffcd4991b90: synth_vrfx + 0x51b90 (?vrfx_altera_assert@@YAX_NPEBDH1@Z + 0x20)\n\t0x7ffcd4a75458: synth_vrfx + 0x135458 (?RecursiveResolve@VeriScopedIdRef@@UEAAXPEAVVeriScope@@AEBVVeriEnv@@@Z + 0x1c8)\n\t0x7ffcd4a687f9: synth_vrfx + 0x1287f9 (?Resolve@VeriExpression@@UEAAXPEAVVeriScope@@AEBVVeriEnv@@@Z + 0x49)\n\t0x7ffcd4ab9237: synth_vrfx + 0x179237 (?ResolveImport@VeriImport@@UEAAXPEAVVeriScope@@@Z + 0x77)\n\t0x7ffcd4a73086: synth_vrfx + 0x133086 (?ResolveImports@VeriScope@@QEAAXXZ + 0x56)\n\t0x7ffcd4a733dd: synth_vrfx + 0x1333dd (?ResolveImports@VeriScope@@QEAAXXZ + 0x3ad)\n\t0x7ffcd4a23694: synth_vrfx + 0xe3694 (?ResolveGlobals@VeriLibrary@@QEAAXAEAVSet@@@Z + 0x34)\n\t0x7ffcd49a5207: synth_vrfx + 0x65207 (?resolve_all_design_units@VRFX_ANALYZER_IMPL@@SA_NPEAVHDB_NAMESPACE@@PEAV?$list@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@1@Z + 0x1f7)\n\t0x7ffd469e5106: synth_sgn + 0x85106 (?start@SGN_ANALYZER@@QEAAXXZ + 0x7a6)\n\t0x7ffd469731f6: synth_sgn + 0x131f6 (?sgn_qic_full@@YA?AW4SGN_STATE_ENUM@@PEAVCMP_FACADE@@AEAV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@AEAV?$vector@NV?$allocator@N@std@@@4@@Z + 0x146)\n\t0x7ff608f54351: quartus_map + 0x4351 (?qsyn_execute_sgn@@YA?AW4SGN_STATE_ENUM@@PEAVCMP_FACADE@@AEAV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@4@PEAVTHR_NAMED_PIPE@@3@Z + 0x131)\n\t0x7ff608f63f9c: quartus_map + 0x13f9c (?execute_core@QSYN_FRAMEWORK@@AEAA_NPEAVTHR_NAMED_PIPE@@0@Z + 0x12c)\n\t0x7ff608f63aa6: quartus_map + 0x13aa6 (?execute@QSYN_FRAMEWORK@@UEAA_NXZ + 0x496)\n\t0x7ffd4fa012bc: comp_qexe + 0x112bc (qexe_do_normal + 0x1ec)\n\t0x7ffd4fa06142: comp_qexe + 0x16142 (qexe_run + 0x432)\n\t0x7ffd4fa06e51: comp_qexe + 0x16e51 (?qexe_standard_main@@YAHPEAVQEXE_FRAMEWORK@@PEAPEBUQEXE_OPTION_DEFINITION@@HPEAPEBD@Z + 0xc1)\n\t0x7ff608f6b08b: quartus_map + 0x1b08b (?qsyn_main@@YAHHPEAPEBD@Z + 0x51b)\n\t0x7ffd60972e98: CCL_MSG + 0x12e98 (?msg_main_thread@@YAPEAXPEAX@Z + 0x18)\n\t0x7ffd6097467e: CCL_MSG + 0x1467e (?msg_thread_wrapper@@YAPEAXP6APEAXPEAX@Z0@Z + 0x6e)\n\t0x7ffd60a76660: ccl_mem + 0x16660 (?mem_thread_wrapper@@YAPEAXP6APEAXPEAX@Z0@Z + 0x70)\n\t0x7ffd60972761: CCL_MSG + 0x12761 (?msg_exe_main@@YAHHPEAPEBDP6AHH0@Z@Z + 0xa1)\n\t0x7ff608f79872: quartus_map + 0x29872 (__tmainCRTStartup + 0x10e)\n\t0x7ffd7d36e8d6: KERNEL32 + 0x2e8d6 (BaseThreadInitThunk + 0x16)\n\t0x7ffd7ed4c53b: ntdll + 0x8c53b (RtlUserThreadStart + 0x2b)\n",
+		"subsystem" : "VRFX"
+	},
+	"quartus" : {
+		"quartus_bits" : "64",
+		"version" : "18.1.0",
+		"build" : "625",
+		"edition" : "Lite Edition"
+	}
+}

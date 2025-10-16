@@ -1,0 +1,390 @@
+# Reading C:/intelFPGA_lite/18.1/modelsim_ase/tcl/vsim/pref.tcl
+# do processor_system_run_msim_rtl_verilog.do
+# if {[file exists rtl_work]} {
+# 	vdel -lib rtl_work -all
+# }
+# vlib rtl_work
+# vmap work rtl_work
+# Model Technology ModelSim - Intel FPGA Edition vmap 10.5b Lib Mapping Utility 2016.10 Oct  5 2016
+# vmap work rtl_work 
+# Copying C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# 
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/bluster.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:22 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/bluster.sv 
+# -- Compiling module bluster
+# 
+# Top level modules:
+# 	bluster
+# End time: 18:20:22 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/uart_tx_working_wrapper.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:22 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/uart_tx_working_wrapper.sv 
+# -- Compiling module uart_tx_working_wrapper
+# 
+# Top level modules:
+# 	uart_tx_working_wrapper
+# End time: 18:20:22 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/uart_tx_working.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:22 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/uart_tx_working.sv 
+# -- Compiling module uart_tx_working
+# 
+# Top level modules:
+# 	uart_tx_working
+# End time: 18:20:22 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/uart_tx_sb_ctrl.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:22 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/uart_tx_sb_ctrl.sv 
+# -- Compiling module uart_tx_sb_ctrl
+# 
+# Top level modules:
+# 	uart_tx_sb_ctrl
+# End time: 18:20:22 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/uart_rx_working_wrapper.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:22 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/uart_rx_working_wrapper.sv 
+# -- Compiling module uart_rx_working_wrapper
+# 
+# Top level modules:
+# 	uart_rx_working_wrapper
+# End time: 18:20:22 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/uart_rx_working.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:23 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/uart_rx_working.sv 
+# -- Compiling module uart_rx_working
+# 
+# Top level modules:
+# 	uart_rx_working
+# End time: 18:20:23 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/memory_pkg.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:23 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/memory_pkg.sv 
+# -- Compiling package memory_pkg
+# 
+# Top level modules:
+# 	--none--
+# End time: 18:20:23 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/rf_riscv.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:23 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/rf_riscv.sv 
+# -- Compiling module rf_riscv
+# 
+# Top level modules:
+# 	rf_riscv
+# End time: 18:20:23 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/uart_rx_sb_ctrl.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:23 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/uart_rx_sb_ctrl.sv 
+# -- Compiling module uart_rx_sb_ctrl
+# 
+# Top level modules:
+# 	uart_rx_sb_ctrl
+# End time: 18:20:23 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/processor_system.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:23 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/processor_system.sv 
+# -- Compiling module processor_system
+# 
+# Top level modules:
+# 	processor_system
+# End time: 18:20:23 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/processor_core.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:23 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/processor_core.sv 
+# -- Compiling module processor_core
+# 
+# Top level modules:
+# 	processor_core
+# End time: 18:20:23 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/interrupt_controller.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:23 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/interrupt_controller.sv 
+# -- Compiling module interrupt_controller
+# 
+# Top level modules:
+# 	interrupt_controller
+# End time: 18:20:23 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/hex_sb_ctrl.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:23 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/hex_sb_ctrl.sv 
+# -- Compiling module hex_sb_ctrl
+# 
+# Top level modules:
+# 	hex_sb_ctrl
+# End time: 18:20:23 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/hex_digits.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:23 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/hex_digits.sv 
+# -- Compiling module hex_digits
+# ** Warning: C:/RISC-V/RISC-V_processor_git1/hex_digits.sv(103): (vlog-2583) [SVCHK] - Some checking for conflicts with always_comb and always_latch variables not yet supported. Run vopt to provide additional design-level checks.
+# ** Warning: C:/RISC-V/RISC-V_processor_git1/hex_digits.sv(107): (vlog-2583) [SVCHK] - Some checking for conflicts with always_comb and always_latch variables not yet supported. Run vopt to provide additional design-level checks.
+# 
+# Top level modules:
+# 	hex_digits
+# End time: 18:20:23 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 2
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/fulladder32.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:23 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/fulladder32.sv 
+# -- Compiling module fulladder32
+# 
+# Top level modules:
+# 	fulladder32
+# End time: 18:20:23 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/fulladder.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:23 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/fulladder.sv 
+# -- Compiling module fulladder
+# 
+# Top level modules:
+# 	fulladder
+# End time: 18:20:23 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/filenames_pkg.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:23 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/filenames_pkg.sv 
+# -- Compiling package filenames_pkg
+# 
+# Top level modules:
+# 	--none--
+# End time: 18:20:23 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/csr_pkg.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:23 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/csr_pkg.sv 
+# -- Compiling package csr_pkg
+# 
+# Top level modules:
+# 	--none--
+# End time: 18:20:24 on Oct 16,2025, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/alu_opcodes_pkg.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:24 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/alu_opcodes_pkg.sv 
+# -- Compiling package alu_opcodes_pkg
+# 
+# Top level modules:
+# 	--none--
+# End time: 18:20:24 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/riscv_pkg.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:24 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/riscv_pkg.sv 
+# -- Compiling package riscv_pkg
+# -- Importing package alu_opcodes_pkg
+# -- Importing package csr_pkg
+# 
+# Top level modules:
+# 	--none--
+# End time: 18:20:24 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/instr_mem.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:24 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/instr_mem.sv 
+# -- Compiling module instr_mem
+# -- Importing package filenames_pkg
+# 
+# Top level modules:
+# 	instr_mem
+# End time: 18:20:24 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/data_mem.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:24 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/data_mem.sv 
+# -- Compiling module data_mem
+# -- Importing package memory_pkg
+# 
+# Top level modules:
+# 	data_mem
+# End time: 18:20:24 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/csr_controller.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:24 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/csr_controller.sv 
+# -- Compiling module csr_controller
+# -- Importing package csr_pkg
+# 
+# Top level modules:
+# 	csr_controller
+# End time: 18:20:24 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/alu.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:24 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/alu.sv 
+# -- Compiling module alu
+# -- Importing package alu_opcodes_pkg
+# 
+# Top level modules:
+# 	alu
+# End time: 18:20:24 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/lsu.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:24 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/lsu.sv 
+# -- Compiling module lsu
+# -- Importing package riscv_pkg
+# -- Importing package alu_opcodes_pkg
+# -- Importing package csr_pkg
+# 
+# Top level modules:
+# 	lsu
+# End time: 18:20:24 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/decoder.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:24 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/decoder.sv 
+# -- Compiling module decoder
+# -- Importing package riscv_pkg
+# -- Importing package alu_opcodes_pkg
+# -- Importing package csr_pkg
+# 
+# Top level modules:
+# 	decoder
+# End time: 18:20:24 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# vlog -sv -work work +incdir+C:/RISC-V/RISC-V_processor_git1 {C:/RISC-V/RISC-V_processor_git1/tb_processor_system_diagnostic.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:20:24 on Oct 16,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/RISC-V/RISC-V_processor_git1" C:/RISC-V/RISC-V_processor_git1/tb_processor_system_diagnostic.sv 
+# -- Compiling module tb_processor_system_diagnostic
+# 
+# Top level modules:
+# 	tb_processor_system_diagnostic
+# End time: 18:20:24 on Oct 16,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cycloneive_ver -L rtl_work -L work -voptargs="+acc"  tb_processor_system_diagnostic
+# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cycloneive_ver -L rtl_work -L work -voptargs=""+acc"" tb_processor_system_diagnostic 
+# Start time: 18:20:24 on Oct 16,2025
+# Loading sv_std.std
+# Loading work.tb_processor_system_diagnostic
+# Loading work.processor_system
+# Loading work.filenames_pkg
+# Loading work.instr_mem
+# Loading work.bluster
+# Loading work.uart_rx_working_wrapper
+# Loading work.uart_rx_working
+# Loading work.uart_tx_working_wrapper
+# Loading work.uart_tx_working
+# Loading work.processor_core
+# Loading work.csr_pkg
+# Loading work.alu_opcodes_pkg
+# Loading work.riscv_pkg
+# Loading work.decoder
+# Loading work.rf_riscv
+# Loading work.alu
+# Loading work.fulladder32
+# Loading work.csr_controller
+# Loading work.interrupt_controller
+# Loading work.lsu
+# Loading work.memory_pkg
+# Loading work.data_mem
+# Loading work.hex_sb_ctrl
+# Loading work.hex_digits
+# Loading work.uart_rx_sb_ctrl
+# Loading work.uart_tx_sb_ctrl
+# Loading work.fulladder
+# ** Warning: (vsim-3017) C:/RISC-V/RISC-V_processor_git1/alu.sv(11): [TFMPC] - Too few port connections. Expected 5, found 4.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_processor_system_diagnostic/DUT/core/alu/adder File: C:/RISC-V/RISC-V_processor_git1/fulladder32.sv
+# ** Warning: (vsim-3722) C:/RISC-V/RISC-V_processor_git1/alu.sv(11): [TFMPC] - Missing connection for port 'carry_o'.
+# ** Warning: (vsim-3017) C:/RISC-V/RISC-V_processor_git1/processor_core.sv(185): [TFMPC] - Too few port connections. Expected 5, found 4.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_processor_system_diagnostic/DUT/core/adder1 File: C:/RISC-V/RISC-V_processor_git1/fulladder32.sv
+# ** Warning: (vsim-3722) C:/RISC-V/RISC-V_processor_git1/processor_core.sv(185): [TFMPC] - Missing connection for port 'carry_o'.
+# ** Warning: (vsim-3017) C:/RISC-V/RISC-V_processor_git1/processor_core.sv(192): [TFMPC] - Too few port connections. Expected 5, found 4.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_processor_system_diagnostic/DUT/core/adder2 File: C:/RISC-V/RISC-V_processor_git1/fulladder32.sv
+# ** Warning: (vsim-3722) C:/RISC-V/RISC-V_processor_git1/processor_core.sv(192): [TFMPC] - Missing connection for port 'carry_o'.
+# ** Warning: (vsim-3017) C:/RISC-V/RISC-V_processor_git1/processor_system.sv(238): [TFMPC] - Too few port connections. Expected 9, found 8.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_processor_system_diagnostic/DUT/uart_tx_controller File: C:/RISC-V/RISC-V_processor_git1/uart_tx_sb_ctrl.sv
+# ** Warning: (vsim-3722) C:/RISC-V/RISC-V_processor_git1/processor_system.sv(238): [TFMPC] - Missing connection for port 'ready_o'.
+# 
+# add wave *
+# view structure
+# .main_pane.structure.interior.cs.body.struct
+# view signals
+# .main_pane.objects.interior.cs.body.tree
+# run -all
+# === STARTING DIAGNOSTICS ===
+# [1000000] RESET: released
+# === TEST 1: EXTERNAL SIGNALS MONITOR ===
+# Monitoring 200 cycles for external signals (LED/HEX/TX)...
+# [5010000] LED=1110 HEX=1000000 TX=1
+# [5170000] LED=1110 HEX=1000000 TX=1
+# [5330000] LED=1110 HEX=1000000 TX=1
+# [5490000] LED=1110 HEX=1000000 TX=1
+# [5650000] LED=1110 HEX=1000000 TX=1
+# [5810000] LED=1110 HEX=1000000 TX=1
+# [5970000] LED=1110 HEX=1000000 TX=1
+# [6130000] LED=1110 HEX=1000000 TX=1
+# [6290000] LED=1110 HEX=1000000 TX=1
+# [6450000] LED=1110 HEX=1000000 TX=1
+# [6610000] LED=1110 HEX=1000000 TX=1
+# [6770000] LED=1110 HEX=1000000 TX=1
+# [6930000] LED=1110 HEX=1000000 TX=1
+# [7090000] LED=1110 HEX=1000000 TX=1
+# [7250000] LED=1110 HEX=1000000 TX=1
+# [7410000] LED=1110 HEX=1000000 TX=1
+# [7570000] LED=1110 HEX=1000000 TX=1
+# [7730000] LED=1110 HEX=1000000 TX=1
+# [7890000] LED=1110 HEX=1000000 TX=1
+# [8050000] LED=1110 HEX=1000000 TX=1
+# [8210000] LED=1110 HEX=1000000 TX=1
+# [8370000] LED=1110 HEX=1000000 TX=1
+# [8530000] LED=1110 HEX=1000000 TX=1
+# [8690000] LED=1110 HEX=1000000 TX=1
+# [8850000] LED=1110 HEX=1000000 TX=1
+# === TEST 2: UART TX BASIC TEST (CPU mode) ===
+# Checking UART TX activity for 100000 time units...
+# [108990000] Observed TX level = 1 (idle should be 1)
+# === TEST 3: ENABLE BLUSTER (press key) ===
+# [110990000] TB: key_i asserted -> program_enable active
+# [160990000] TB: key_i deasserted -> program_enable inactive
+# === DIAGNOSTICS COMPLETE ===
+# ** Note: $finish    : C:/RISC-V/RISC-V_processor_git1/tb_processor_system_diagnostic.sv(74)
+#    Time: 260990 ns  Iteration: 0  Instance: /tb_processor_system_diagnostic
+# 1
+# Break in Module tb_processor_system_diagnostic at C:/RISC-V/RISC-V_processor_git1/tb_processor_system_diagnostic.sv line 74
+# End time: 18:20:46 on Oct 16,2025, Elapsed time: 0:00:22
+# Errors: 0, Warnings: 8

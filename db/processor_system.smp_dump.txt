@@ -1,0 +1,41 @@
+
+State Machine - |processor_system|uart_tx_sb_ctrl:uart_tx_controller|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|state
+Name state.S_STOP state.S_SEND_BYTE state.S_START state.S_IDLE 
+state.S_IDLE 0 0 0 0 
+state.S_START 0 0 1 1 
+state.S_SEND_BYTE 0 1 0 1 
+state.S_STOP 1 0 0 1 
+
+State Machine - |processor_system|uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state
+Name state.S_DATA state.S_STOP state.S_REC_BYTE state.S_START state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 
+state.S_START 0 0 0 1 1 
+state.S_REC_BYTE 0 0 1 0 1 
+state.S_STOP 0 1 0 0 1 
+state.S_DATA 1 0 0 0 1 
+
+State Machine - |processor_system|bluster:bluster_inst|state
+Name state.FINISH state.WAIT_TX_DONE state.FLASH_ACK state.FLASH state.SIZE_ACK state.RCV_SIZE state.INIT_MSG state.RCV_NEXT_COMMAND 
+state.RCV_NEXT_COMMAND 0 0 0 0 0 0 0 0 
+state.INIT_MSG 0 0 0 0 0 0 1 1 
+state.RCV_SIZE 0 0 0 0 0 1 0 1 
+state.SIZE_ACK 0 0 0 0 1 0 0 1 
+state.FLASH 0 0 0 1 0 0 0 1 
+state.FLASH_ACK 0 0 1 0 0 0 0 1 
+state.WAIT_TX_DONE 0 1 0 0 0 0 0 1 
+state.FINISH 1 0 0 0 0 0 0 1 
+
+State Machine - |processor_system|bluster:bluster_inst|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|state
+Name state.S_STOP state.S_SEND_BYTE state.S_START state.S_IDLE 
+state.S_IDLE 0 0 0 0 
+state.S_START 0 0 1 1 
+state.S_SEND_BYTE 0 1 0 1 
+state.S_STOP 1 0 0 1 
+
+State Machine - |processor_system|bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state
+Name state.S_DATA state.S_STOP state.S_REC_BYTE state.S_START state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 
+state.S_START 0 0 0 1 1 
+state.S_REC_BYTE 0 0 1 0 1 
+state.S_STOP 0 1 0 0 1 
+state.S_DATA 1 0 0 0 1 

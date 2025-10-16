@@ -1,0 +1,1501 @@
+Analysis & Synthesis report for processor_system
+Thu Oct 16 19:25:39 2025
+Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Analysis & Synthesis RAM Summary
+  9. State Machine - |processor_system|uart_tx_sb_ctrl:uart_tx_controller|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|state
+ 10. State Machine - |processor_system|uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state
+ 11. State Machine - |processor_system|bluster:bluster_inst|state
+ 12. State Machine - |processor_system|bluster:bluster_inst|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|state
+ 13. State Machine - |processor_system|bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state
+ 14. Registers Removed During Synthesis
+ 15. General Register Statistics
+ 16. Inverted Register Statistics
+ 17. Registers Added for RAM Pass-Through Logic
+ 18. Registers Packed Into Inferred Megafunctions
+ 19. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 20. Source assignments for instr_mem:instmem|altsyncram:reg_instr_rtl_0|altsyncram_arl1:auto_generated
+ 21. Source assignments for data_mem:datamem|altsyncram:ram_rtl_0|altsyncram_bca1:auto_generated
+ 22. Parameter Settings for User Entity Instance: bluster:bluster_inst
+ 23. Parameter Settings for User Entity Instance: bluster:bluster_inst|uart_rx_working_wrapper:rx
+ 24. Parameter Settings for User Entity Instance: bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst
+ 25. Parameter Settings for User Entity Instance: bluster:bluster_inst|uart_tx_working_wrapper:tx
+ 26. Parameter Settings for User Entity Instance: bluster:bluster_inst|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst
+ 27. Parameter Settings for User Entity Instance: hex_sb_ctrl:hex_controller
+ 28. Parameter Settings for User Entity Instance: hex_sb_ctrl:hex_controller|hex_digits:hex_inst
+ 29. Parameter Settings for User Entity Instance: uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx
+ 30. Parameter Settings for User Entity Instance: uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst
+ 31. Parameter Settings for User Entity Instance: uart_tx_sb_ctrl:uart_tx_controller|uart_tx_working_wrapper:tx
+ 32. Parameter Settings for User Entity Instance: uart_tx_sb_ctrl:uart_tx_controller|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst
+ 33. Parameter Settings for Inferred Entity Instance: instr_mem:instmem|altsyncram:reg_instr_rtl_0
+ 34. Parameter Settings for Inferred Entity Instance: data_mem:datamem|altsyncram:ram_rtl_0
+ 35. altsyncram Parameter Settings by Entity Instance
+ 36. Port Connectivity Checks: "uart_tx_sb_ctrl:uart_tx_controller|uart_tx_working_wrapper:tx"
+ 37. Port Connectivity Checks: "uart_tx_sb_ctrl:uart_tx_controller"
+ 38. Port Connectivity Checks: "uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx"
+ 39. Port Connectivity Checks: "data_mem:datamem"
+ 40. Port Connectivity Checks: "processor_core:core|csr_controller:csr"
+ 41. Port Connectivity Checks: "processor_core:core|fulladder32:adder2"
+ 42. Port Connectivity Checks: "processor_core:core|fulladder32:adder1"
+ 43. Port Connectivity Checks: "processor_core:core|alu:alu|fulladder32:adder"
+ 44. Port Connectivity Checks: "bluster:bluster_inst|uart_tx_working_wrapper:tx"
+ 45. Port Connectivity Checks: "bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst"
+ 46. Port Connectivity Checks: "bluster:bluster_inst|uart_rx_working_wrapper:rx"
+ 47. Post-Synthesis Netlist Statistics for Top Partition
+ 48. Elapsed Time Per Partition
+ 49. Analysis & Synthesis Messages
+ 50. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2018  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details.
+
+
+
++----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                     ;
++------------------------------------+---------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Thu Oct 16 19:25:39 2025       ;
+; Quartus Prime Version              ; 18.1.0 Build 625 09/12/2018 SJ Lite Edition ;
+; Revision Name                      ; processor_system                            ;
+; Top-level Entity Name              ; processor_system                            ;
+; Family                             ; Cyclone IV E                                ;
+; Total logic elements               ; 5,554                                       ;
+;     Total combinational functions  ; 4,269                                       ;
+;     Dedicated logic registers      ; 1,862                                       ;
+; Total registers                    ; 1862                                        ;
+; Total pins                         ; 40                                          ;
+; Total virtual pins                 ; 0                                           ;
+; Total memory bits                  ; 65,536                                      ;
+; Embedded Multiplier 9-bit elements ; 0                                           ;
+; Total PLLs                         ; 0                                           ;
++------------------------------------+---------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                              ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                           ; Setting            ; Default Value      ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                           ; EP4CE6F17C8        ;                    ;
+; Top-level entity name                                            ; processor_system   ; processor_system   ;
+; Family name                                                      ; Cyclone IV E       ; Cyclone V          ;
+; Maximum processors allowed for parallel compilation              ; All                ;                    ;
+; Use smart compilation                                            ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                      ; Off                ; Off                ;
+; Restructure Multiplexers                                         ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                ; Off                ;
+; Preserve fewer node names                                        ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable             ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto               ; Auto               ;
+; Safe State Machine                                               ; Off                ; Off                ;
+; Extract Verilog State Machines                                   ; On                 ; On                 ;
+; Extract VHDL State Machines                                      ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                 ; On                 ;
+; Parallel Synthesis                                               ; On                 ; On                 ;
+; DSP Block Balancing                                              ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                               ; On                 ; On                 ;
+; Power-Up Don't Care                                              ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                ; Off                ;
+; Remove Duplicate Registers                                       ; On                 ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                ; Off                ;
+; Ignore SOFT Buffers                                              ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                ; Off                ;
+; Optimization Technique                                           ; Balanced           ; Balanced           ;
+; Carry Chain Length                                               ; 70                 ; 70                 ;
+; Auto Carry Chains                                                ; On                 ; On                 ;
+; Auto Open-Drain Pins                                             ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                ; Off                ;
+; Auto ROM Replacement                                             ; On                 ; On                 ;
+; Auto RAM Replacement                                             ; On                 ; On                 ;
+; Auto DSP Block Replacement                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                 ; On                 ;
+; Strict RAM Replacement                                           ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                ; Off                ;
+; Auto RAM Block Balancing                                         ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                ; Off                ;
+; Auto Resource Sharing                                            ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                ; Off                ;
+; Timing-Driven Synthesis                                          ; On                 ; On                 ;
+; Report Parameter Settings                                        ; On                 ; On                 ;
+; Report Source Assignments                                        ; On                 ; On                 ;
+; Report Connectivity Checks                                       ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                ; Off                ;
+; Synchronization Register Chain Length                            ; 2                  ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation ; Normal compilation ;
+; HDL message level                                                ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                ; 100                ;
+; Clock MUX Protection                                             ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                ; Off                ;
+; Block Design Naming                                              ; Auto               ; Auto               ;
+; SDC constraint protection                                        ; Off                ; Off                ;
+; Synthesis Effort                                                 ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                 ; On                 ;
++------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 16          ;
+; Maximum allowed            ; 8           ;
+;                            ;             ;
+; Average used               ; 1.01        ;
+; Maximum used               ; 8           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.1%      ;
+;     Processor 3            ;   0.1%      ;
+;     Processor 4            ;   0.1%      ;
+;     Processor 5            ;   0.1%      ;
+;     Processor 6            ;   0.1%      ;
+;     Processor 7            ;   0.1%      ;
+;     Processor 8            ;   0.1%      ;
++----------------------------+-------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                                                        ;
++-----------------------------------------------------+-----------------+-------------------------------------------------------+-------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path                    ; Used in Netlist ; File Type                                             ; File Name with Absolute Path                                                        ; Library ;
++-----------------------------------------------------+-----------------+-------------------------------------------------------+-------------------------------------------------------------------------------------+---------+
+; bluster.sv                                          ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/bluster.sv                                          ;         ;
+; uart_tx_working_wrapper.sv                          ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/uart_tx_working_wrapper.sv                          ;         ;
+; uart_tx_working.sv                                  ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/uart_tx_working.sv                                  ;         ;
+; uart_tx_sb_ctrl.sv                                  ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/uart_tx_sb_ctrl.sv                                  ;         ;
+; uart_rx_working_wrapper.sv                          ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/uart_rx_working_wrapper.sv                          ;         ;
+; uart_rx_working.sv                                  ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/uart_rx_working.sv                                  ;         ;
+; memory_pkg.sv                                       ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/memory_pkg.sv                                       ;         ;
+; rf_riscv.sv                                         ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/rf_riscv.sv                                         ;         ;
+; uart_rx_sb_ctrl.sv                                  ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/uart_rx_sb_ctrl.sv                                  ;         ;
+; processor_system.sv                                 ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/processor_system.sv                                 ;         ;
+; riscv_pkg.sv                                        ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/riscv_pkg.sv                                        ;         ;
+; lsu.sv                                              ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/lsu.sv                                              ;         ;
+; processor_core.sv                                   ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/processor_core.sv                                   ;         ;
+; interrupt_controller.sv                             ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/interrupt_controller.sv                             ;         ;
+; instr_mem.sv                                        ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/instr_mem.sv                                        ;         ;
+; hex_sb_ctrl.sv                                      ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/hex_sb_ctrl.sv                                      ;         ;
+; hex_digits.sv                                       ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/hex_digits.sv                                       ;         ;
+; fulladder32.sv                                      ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/fulladder32.sv                                      ;         ;
+; fulladder.sv                                        ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/fulladder.sv                                        ;         ;
+; filenames_pkg.sv                                    ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/filenames_pkg.sv                                    ;         ;
+; decoder.sv                                          ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/decoder.sv                                          ;         ;
+; data_mem.sv                                         ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/data_mem.sv                                         ;         ;
+; csr_pkg.sv                                          ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/csr_pkg.sv                                          ;         ;
+; csr_controller.sv                                   ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/csr_controller.sv                                   ;         ;
+; alu.sv                                              ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/alu.sv                                              ;         ;
+; alu_opcodes_pkg.sv                                  ; yes             ; User SystemVerilog HDL File                           ; C:/RISC-V/RISC-V_processor_git1/alu_opcodes_pkg.sv                                  ;         ;
+; program.mem                                         ; yes             ; User Unspecified File                                 ; C:/RISC-V/RISC-V_processor_git1/program.mem                                         ;         ;
+; altsyncram.tdf                                      ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altsyncram.tdf               ;         ;
+; stratix_ram_block.inc                               ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/stratix_ram_block.inc        ;         ;
+; lpm_mux.inc                                         ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/lpm_mux.inc                  ;         ;
+; lpm_decode.inc                                      ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/lpm_decode.inc               ;         ;
+; aglobal181.inc                                      ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/aglobal181.inc               ;         ;
+; a_rdenreg.inc                                       ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/a_rdenreg.inc                ;         ;
+; altrom.inc                                          ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altrom.inc                   ;         ;
+; altram.inc                                          ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altram.inc                   ;         ;
+; altdpram.inc                                        ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altdpram.inc                 ;         ;
+; db/altsyncram_arl1.tdf                              ; yes             ; Auto-Generated Megafunction                           ; C:/RISC-V/RISC-V_processor_git1/db/altsyncram_arl1.tdf                              ;         ;
+; db/processor_system.ram0_instr_mem_8ff0214b.hdl.mif ; yes             ; Auto-Generated Auto-Found Memory Initialization File  ; C:/RISC-V/RISC-V_processor_git1/db/processor_system.ram0_instr_mem_8ff0214b.hdl.mif ;         ;
+; db/altsyncram_bca1.tdf                              ; yes             ; Auto-Generated Megafunction                           ; C:/RISC-V/RISC-V_processor_git1/db/altsyncram_bca1.tdf                              ;         ;
++-----------------------------------------------------+-----------------+-------------------------------------------------------+-------------------------------------------------------------------------------------+---------+
+
+
++-----------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary               ;
++---------------------------------------------+-------------+
+; Resource                                    ; Usage       ;
++---------------------------------------------+-------------+
+; Estimated Total logic elements              ; 5,554       ;
+;                                             ;             ;
+; Total combinational functions               ; 4269        ;
+; Logic element usage by number of LUT inputs ;             ;
+;     -- 4 input functions                    ; 3154        ;
+;     -- 3 input functions                    ; 626         ;
+;     -- <=2 input functions                  ; 489         ;
+;                                             ;             ;
+; Logic elements by mode                      ;             ;
+;     -- normal mode                          ; 3930        ;
+;     -- arithmetic mode                      ; 339         ;
+;                                             ;             ;
+; Total registers                             ; 1862        ;
+;     -- Dedicated logic registers            ; 1862        ;
+;     -- I/O registers                        ; 0           ;
+;                                             ;             ;
+; I/O pins                                    ; 40          ;
+; Total memory bits                           ; 65536       ;
+;                                             ;             ;
+; Embedded Multiplier 9-bit elements          ; 0           ;
+;                                             ;             ;
+; Maximum fan-out node                        ; clk_i~input ;
+; Maximum fan-out                             ; 1926        ;
+; Total fan-out                               ; 22552       ;
+; Average fan-out                             ; 3.59        ;
++---------------------------------------------+-------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                            ;
++---------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------------------------------------------------------------------+-------------------------+--------------+
+; Compilation Hierarchy Node                  ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                          ; Entity Name             ; Library Name ;
++---------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------------------------------------------------------------------+-------------------------+--------------+
+; |processor_system                           ; 4269 (146)          ; 1862 (1)                  ; 65536       ; 0            ; 0       ; 0         ; 40   ; 0            ; |processor_system                                                                                            ; processor_system        ; work         ;
+;    |bluster:bluster_inst|                   ; 748 (615)           ; 369 (275)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|bluster:bluster_inst                                                                       ; bluster                 ; work         ;
+;       |uart_rx_working_wrapper:rx|          ; 58 (1)              ; 44 (1)                    ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|bluster:bluster_inst|uart_rx_working_wrapper:rx                                            ; uart_rx_working_wrapper ; work         ;
+;          |uart_rx_working:uart_rx_inst|     ; 57 (57)             ; 43 (43)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst               ; uart_rx_working         ; work         ;
+;       |uart_tx_working_wrapper:tx|          ; 75 (0)              ; 50 (0)                    ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|bluster:bluster_inst|uart_tx_working_wrapper:tx                                            ; uart_tx_working_wrapper ; work         ;
+;          |uart_tx_working:uart_tx_inst|     ; 75 (75)             ; 50 (50)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|bluster:bluster_inst|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst               ; uart_tx_working         ; work         ;
+;    |data_mem:datamem|                       ; 2 (2)               ; 0 (0)                     ; 32768       ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|data_mem:datamem                                                                           ; data_mem                ; work         ;
+;       |altsyncram:ram_rtl_0|                ; 0 (0)               ; 0 (0)                     ; 32768       ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|data_mem:datamem|altsyncram:ram_rtl_0                                                      ; altsyncram              ; work         ;
+;          |altsyncram_bca1:auto_generated|   ; 0 (0)               ; 0 (0)                     ; 32768       ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|data_mem:datamem|altsyncram:ram_rtl_0|altsyncram_bca1:auto_generated                       ; altsyncram_bca1         ; work         ;
+;    |hex_sb_ctrl:hex_controller|             ; 129 (67)            ; 61 (48)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|hex_sb_ctrl:hex_controller                                                                 ; hex_sb_ctrl             ; work         ;
+;       |hex_digits:hex_inst|                 ; 62 (62)             ; 13 (13)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|hex_sb_ctrl:hex_controller|hex_digits:hex_inst                                             ; hex_digits              ; work         ;
+;    |instr_mem:instmem|                      ; 50 (50)             ; 85 (85)                   ; 32768       ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|instr_mem:instmem                                                                          ; instr_mem               ; work         ;
+;       |altsyncram:reg_instr_rtl_0|          ; 0 (0)               ; 0 (0)                     ; 32768       ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|instr_mem:instmem|altsyncram:reg_instr_rtl_0                                               ; altsyncram              ; work         ;
+;          |altsyncram_arl1:auto_generated|   ; 0 (0)               ; 0 (0)                     ; 32768       ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|instr_mem:instmem|altsyncram:reg_instr_rtl_0|altsyncram_arl1:auto_generated                ; altsyncram_arl1         ; work         ;
+;    |lsu:lsu|                                ; 15 (15)             ; 1 (1)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|lsu:lsu                                                                                    ; lsu                     ; work         ;
+;    |processor_core:core|                    ; 3043 (469)          ; 1217 (32)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core                                                                        ; processor_core          ; work         ;
+;       |alu:alu|                             ; 683 (593)           ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu                                                                ; alu                     ; work         ;
+;          |fulladder32:adder|                ; 90 (0)              ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder                                              ; fulladder32             ; work         ;
+;             |fulladder:fulladder[10].inst|  ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[10].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[11].inst|  ; 1 (1)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[11].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[12].inst|  ; 4 (4)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[12].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[13].inst|  ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[13].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[14].inst|  ; 3 (3)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[14].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[15].inst|  ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[15].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[16].inst|  ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[16].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[17].inst|  ; 4 (4)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[17].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[18].inst|  ; 4 (4)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[18].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[19].inst|  ; 1 (1)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[19].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[1].inst|   ; 3 (3)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[1].inst                  ; fulladder               ; work         ;
+;             |fulladder:fulladder[20].inst|  ; 5 (5)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[20].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[21].inst|  ; 3 (3)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[21].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[22].inst|  ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[22].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[23].inst|  ; 5 (5)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[23].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[24].inst|  ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[24].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[25].inst|  ; 1 (1)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[25].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[26].inst|  ; 5 (5)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[26].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[27].inst|  ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[27].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[28].inst|  ; 3 (3)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[28].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[29].inst|  ; 3 (3)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[29].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[2].inst|   ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[2].inst                  ; fulladder               ; work         ;
+;             |fulladder:fulladder[30].inst|  ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[30].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[31].inst|  ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[31].inst                 ; fulladder               ; work         ;
+;             |fulladder:fulladder[3].inst|   ; 5 (5)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[3].inst                  ; fulladder               ; work         ;
+;             |fulladder:fulladder[4].inst|   ; 3 (3)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[4].inst                  ; fulladder               ; work         ;
+;             |fulladder:fulladder[5].inst|   ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[5].inst                  ; fulladder               ; work         ;
+;             |fulladder:fulladder[6].inst|   ; 5 (5)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[6].inst                  ; fulladder               ; work         ;
+;             |fulladder:fulladder[7].inst|   ; 3 (3)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[7].inst                  ; fulladder               ; work         ;
+;             |fulladder:fulladder[8].inst|   ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[8].inst                  ; fulladder               ; work         ;
+;             |fulladder:fulladder[9].inst|   ; 5 (5)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[9].inst                  ; fulladder               ; work         ;
+;       |csr_controller:csr|                  ; 285 (285)           ; 160 (160)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|csr_controller:csr                                                     ; csr_controller          ; work         ;
+;       |decoder:decoder|                     ; 72 (72)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|decoder:decoder                                                        ; decoder                 ; work         ;
+;       |fulladder32:adder1|                  ; 62 (0)              ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1                                                     ; fulladder32             ; work         ;
+;          |fulladder:fulladder[10].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[10].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[11].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[11].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[12].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[12].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[13].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[13].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[14].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[14].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[15].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[15].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[16].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[16].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[17].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[17].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[18].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[18].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[19].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[19].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[1].inst|      ; 1 (1)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[1].inst                         ; fulladder               ; work         ;
+;          |fulladder:fulladder[20].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[20].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[21].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[21].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[22].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[22].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[23].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[23].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[24].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[24].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[25].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[25].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[26].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[26].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[27].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[27].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[28].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[28].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[29].inst|     ; 1 (1)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[29].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[2].inst|      ; 4 (4)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[2].inst                         ; fulladder               ; work         ;
+;          |fulladder:fulladder[30].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[30].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[31].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[31].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[3].inst|      ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[3].inst                         ; fulladder               ; work         ;
+;          |fulladder:fulladder[4].inst|      ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[4].inst                         ; fulladder               ; work         ;
+;          |fulladder:fulladder[5].inst|      ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[5].inst                         ; fulladder               ; work         ;
+;          |fulladder:fulladder[6].inst|      ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[6].inst                         ; fulladder               ; work         ;
+;          |fulladder:fulladder[7].inst|      ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[7].inst                         ; fulladder               ; work         ;
+;          |fulladder:fulladder[8].inst|      ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[8].inst                         ; fulladder               ; work         ;
+;          |fulladder:fulladder[9].inst|      ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder1|fulladder:fulladder[9].inst                         ; fulladder               ; work         ;
+;       |fulladder32:adder2|                  ; 61 (0)              ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2                                                     ; fulladder32             ; work         ;
+;          |fulladder:fulladder[10].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[10].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[11].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[11].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[12].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[12].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[13].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[13].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[14].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[14].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[15].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[15].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[16].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[16].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[17].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[17].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[18].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[18].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[19].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[19].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[1].inst|      ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[1].inst                         ; fulladder               ; work         ;
+;          |fulladder:fulladder[20].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[20].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[21].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[21].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[22].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[22].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[23].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[23].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[24].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[24].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[25].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[25].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[26].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[26].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[27].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[27].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[28].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[28].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[29].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[29].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[2].inst|      ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[2].inst                         ; fulladder               ; work         ;
+;          |fulladder:fulladder[30].inst|     ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[30].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[31].inst|     ; 1 (1)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[31].inst                        ; fulladder               ; work         ;
+;          |fulladder:fulladder[3].inst|      ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[3].inst                         ; fulladder               ; work         ;
+;          |fulladder:fulladder[4].inst|      ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[4].inst                         ; fulladder               ; work         ;
+;          |fulladder:fulladder[5].inst|      ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[5].inst                         ; fulladder               ; work         ;
+;          |fulladder:fulladder[6].inst|      ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[6].inst                         ; fulladder               ; work         ;
+;          |fulladder:fulladder[7].inst|      ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[7].inst                         ; fulladder               ; work         ;
+;          |fulladder:fulladder[8].inst|      ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[8].inst                         ; fulladder               ; work         ;
+;          |fulladder:fulladder[9].inst|      ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|fulladder32:adder2|fulladder:fulladder[9].inst                         ; fulladder               ; work         ;
+;       |interrupt_controller:irq_controller| ; 1 (1)               ; 1 (1)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|interrupt_controller:irq_controller                                    ; interrupt_controller    ; work         ;
+;       |rf_riscv:rf|                         ; 1410 (1410)         ; 1024 (1024)               ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|processor_core:core|rf_riscv:rf                                                            ; rf_riscv                ; work         ;
+;    |uart_rx_sb_ctrl:uart_rx_controller|     ; 34 (34)             ; 35 (35)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|uart_rx_sb_ctrl:uart_rx_controller                                                         ; uart_rx_sb_ctrl         ; work         ;
+;    |uart_tx_sb_ctrl:uart_tx_controller|     ; 102 (34)            ; 93 (43)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|uart_tx_sb_ctrl:uart_tx_controller                                                         ; uart_tx_sb_ctrl         ; work         ;
+;       |uart_tx_working_wrapper:tx|          ; 68 (0)              ; 50 (0)                    ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|uart_tx_sb_ctrl:uart_tx_controller|uart_tx_working_wrapper:tx                              ; uart_tx_working_wrapper ; work         ;
+;          |uart_tx_working:uart_tx_inst|     ; 68 (68)             ; 50 (50)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |processor_system|uart_tx_sb_ctrl:uart_tx_controller|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst ; uart_tx_working         ; work         ;
++---------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------------------------------------------------------------------+-------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis RAM Summary                                                                                                                                                                                                           ;
++----------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+-------+-----------------------------------------------------+
+; Name                                                                                   ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size  ; MIF                                                 ;
++----------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+-------+-----------------------------------------------------+
+; data_mem:datamem|altsyncram:ram_rtl_0|altsyncram_bca1:auto_generated|ALTSYNCRAM        ; M9K  ; Single Port      ; 1024         ; 32           ; --           ; --           ; 32768 ; None                                                ;
+; instr_mem:instmem|altsyncram:reg_instr_rtl_0|altsyncram_arl1:auto_generated|ALTSYNCRAM ; M9K  ; Simple Dual Port ; 1024         ; 32           ; 1024         ; 32           ; 32768 ; db/processor_system.ram0_instr_mem_8ff0214b.hdl.mif ;
++----------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+-------+-----------------------------------------------------+
+
+
+Encoding Type:  One-Hot
++------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |processor_system|uart_tx_sb_ctrl:uart_tx_controller|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|state ;
++-------------------+--------------+-------------------+---------------+-------------------------------------------------------------+
+; Name              ; state.S_STOP ; state.S_SEND_BYTE ; state.S_START ; state.S_IDLE                                                ;
++-------------------+--------------+-------------------+---------------+-------------------------------------------------------------+
+; state.S_IDLE      ; 0            ; 0                 ; 0             ; 0                                                           ;
+; state.S_START     ; 0            ; 0                 ; 1             ; 1                                                           ;
+; state.S_SEND_BYTE ; 0            ; 1                 ; 0             ; 1                                                           ;
+; state.S_STOP      ; 1            ; 0                 ; 0             ; 1                                                           ;
++-------------------+--------------+-------------------+---------------+-------------------------------------------------------------+
+
+
+Encoding Type:  One-Hot
++------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |processor_system|uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state ;
++------------------+--------------+--------------+------------------+---------------+------------------------------------------------+
+; Name             ; state.S_DATA ; state.S_STOP ; state.S_REC_BYTE ; state.S_START ; state.S_IDLE                                   ;
++------------------+--------------+--------------+------------------+---------------+------------------------------------------------+
+; state.S_IDLE     ; 0            ; 0            ; 0                ; 0             ; 0                                              ;
+; state.S_START    ; 0            ; 0            ; 0                ; 1             ; 1                                              ;
+; state.S_REC_BYTE ; 0            ; 0            ; 1                ; 0             ; 1                                              ;
+; state.S_STOP     ; 0            ; 1            ; 0                ; 0             ; 1                                              ;
+; state.S_DATA     ; 1            ; 0            ; 0                ; 0             ; 1                                              ;
++------------------+--------------+--------------+------------------+---------------+------------------------------------------------+
+
+
+Encoding Type:  One-Hot
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |processor_system|bluster:bluster_inst|state                                                                                                           ;
++------------------------+--------------+--------------------+-----------------+-------------+----------------+----------------+----------------+------------------------+
+; Name                   ; state.FINISH ; state.WAIT_TX_DONE ; state.FLASH_ACK ; state.FLASH ; state.SIZE_ACK ; state.RCV_SIZE ; state.INIT_MSG ; state.RCV_NEXT_COMMAND ;
++------------------------+--------------+--------------------+-----------------+-------------+----------------+----------------+----------------+------------------------+
+; state.RCV_NEXT_COMMAND ; 0            ; 0                  ; 0               ; 0           ; 0              ; 0              ; 0              ; 0                      ;
+; state.INIT_MSG         ; 0            ; 0                  ; 0               ; 0           ; 0              ; 0              ; 1              ; 1                      ;
+; state.RCV_SIZE         ; 0            ; 0                  ; 0               ; 0           ; 0              ; 1              ; 0              ; 1                      ;
+; state.SIZE_ACK         ; 0            ; 0                  ; 0               ; 0           ; 1              ; 0              ; 0              ; 1                      ;
+; state.FLASH            ; 0            ; 0                  ; 0               ; 1           ; 0              ; 0              ; 0              ; 1                      ;
+; state.FLASH_ACK        ; 0            ; 0                  ; 1               ; 0           ; 0              ; 0              ; 0              ; 1                      ;
+; state.WAIT_TX_DONE     ; 0            ; 1                  ; 0               ; 0           ; 0              ; 0              ; 0              ; 1                      ;
+; state.FINISH           ; 1            ; 0                  ; 0               ; 0           ; 0              ; 0              ; 0              ; 1                      ;
++------------------------+--------------+--------------------+-----------------+-------------+----------------+----------------+----------------+------------------------+
+
+
+Encoding Type:  One-Hot
++----------------------------------------------------------------------------------------------------------------------+
+; State Machine - |processor_system|bluster:bluster_inst|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|state ;
++-------------------+--------------+-------------------+---------------+-----------------------------------------------+
+; Name              ; state.S_STOP ; state.S_SEND_BYTE ; state.S_START ; state.S_IDLE                                  ;
++-------------------+--------------+-------------------+---------------+-----------------------------------------------+
+; state.S_IDLE      ; 0            ; 0                 ; 0             ; 0                                             ;
+; state.S_START     ; 0            ; 0                 ; 1             ; 1                                             ;
+; state.S_SEND_BYTE ; 0            ; 1                 ; 0             ; 1                                             ;
+; state.S_STOP      ; 1            ; 0                 ; 0             ; 1                                             ;
++-------------------+--------------+-------------------+---------------+-----------------------------------------------+
+
+
+Encoding Type:  One-Hot
++----------------------------------------------------------------------------------------------------------------------+
+; State Machine - |processor_system|bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state ;
++------------------+--------------+--------------+------------------+---------------+----------------------------------+
+; Name             ; state.S_DATA ; state.S_STOP ; state.S_REC_BYTE ; state.S_START ; state.S_IDLE                     ;
++------------------+--------------+--------------+------------------+---------------+----------------------------------+
+; state.S_IDLE     ; 0            ; 0            ; 0                ; 0             ; 0                                ;
+; state.S_START    ; 0            ; 0            ; 0                ; 1             ; 1                                ;
+; state.S_REC_BYTE ; 0            ; 0            ; 1                ; 0             ; 1                                ;
+; state.S_STOP     ; 0            ; 1            ; 0                ; 0             ; 1                                ;
+; state.S_DATA     ; 1            ; 0            ; 0                ; 0             ; 1                                ;
++------------------+--------------+--------------+------------------+---------------+----------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                                                                                                                                      ;
++-------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------+
+; Register name                                                                                               ; Reason for Removal                                                                                        ;
++-------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------+
+; hex_sb_ctrl:hex_controller|read_data_o[8..31]                                                               ; Stuck at GND due to stuck port data_in                                                                    ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_d0            ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_d0            ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_d1            ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_d1            ;
+; uart_rx_sb_ctrl:uart_rx_controller|read_data_o[18..31]                                                      ; Merged with uart_rx_sb_ctrl:uart_rx_controller|read_data_o[17]                                            ;
+; uart_tx_sb_ctrl:uart_tx_controller|read_data_o[18..31]                                                      ; Merged with uart_tx_sb_ctrl:uart_tx_controller|read_data_o[17]                                            ;
+; uart_tx_sb_ctrl:uart_tx_controller|read_data_o[17]                                                          ; Stuck at GND due to stuck port data_in                                                                    ;
+; uart_rx_sb_ctrl:uart_rx_controller|read_data_o[17]                                                          ; Stuck at GND due to stuck port data_in                                                                    ;
+; uart_tx_sb_ctrl:uart_tx_controller|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|state~8          ; Lost fanout                                                                                               ;
+; uart_tx_sb_ctrl:uart_tx_controller|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|state~9          ; Lost fanout                                                                                               ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state~4          ; Lost fanout                                                                                               ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state~5          ; Lost fanout                                                                                               ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state~6          ; Lost fanout                                                                                               ;
+; bluster:bluster_inst|state~2                                                                                ; Lost fanout                                                                                               ;
+; bluster:bluster_inst|state~3                                                                                ; Lost fanout                                                                                               ;
+; bluster:bluster_inst|state~4                                                                                ; Lost fanout                                                                                               ;
+; bluster:bluster_inst|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|state~8                        ; Lost fanout                                                                                               ;
+; bluster:bluster_inst|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|state~9                        ; Lost fanout                                                                                               ;
+; bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state~4                        ; Lost fanout                                                                                               ;
+; bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state~5                        ; Lost fanout                                                                                               ;
+; bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state~6                        ; Lost fanout                                                                                               ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|busy_reg                                      ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|busy_reg                                      ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_data_valid    ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_data_valid    ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_data[0]       ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_data[0]       ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_data[1]       ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_data[1]       ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_data[2]       ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_data[2]       ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_data[3]       ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_data[3]       ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_data[4]       ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_data[4]       ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_data[5]       ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_data[5]       ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_data[6]       ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_data[6]       ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_data[7]       ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_data[7]       ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state.S_DATA     ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state.S_DATA     ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[15]    ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[15]    ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[14]    ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[14]    ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[13]    ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[13]    ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[12]    ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[12]    ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[11]    ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[11]    ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[10]    ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[10]    ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[9]     ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[9]     ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[8]     ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[8]     ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[7]     ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[7]     ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[6]     ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[6]     ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[5]     ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[5]     ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[4]     ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[4]     ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[3]     ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[3]     ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[2]     ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[2]     ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[1]     ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[1]     ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[0]     ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|cycle_cnt[0]     ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state.S_STOP     ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state.S_STOP     ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_bits[0]       ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_bits[0]       ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_bits[1]       ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_bits[1]       ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_bits[2]       ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_bits[2]       ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_bits[3]       ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_bits[3]       ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_bits[4]       ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_bits[4]       ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_bits[5]       ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_bits[5]       ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_bits[6]       ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_bits[6]       ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_bits[7]       ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|rx_bits[7]       ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|bit_cnt[2]       ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|bit_cnt[2]       ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|bit_cnt[1]       ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|bit_cnt[1]       ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|bit_cnt[0]       ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|bit_cnt[0]       ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state.S_REC_BYTE ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state.S_REC_BYTE ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state.S_START    ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state.S_START    ;
+; uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state.S_IDLE     ; Merged with bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|state.S_IDLE     ;
+; Total Number of Removed Registers = 111                                                                     ;                                                                                                           ;
++-------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 1862  ;
+; Number of registers using Synchronous Clear  ; 195   ;
+; Number of registers using Synchronous Load   ; 79    ;
+; Number of registers using Asynchronous Clear ; 157   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 1659  ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Inverted Register Statistics                                                                                       ;
++----------------------------------------------------------------------------------------------------------+---------+
+; Inverted Register                                                                                        ; Fan out ;
++----------------------------------------------------------------------------------------------------------+---------+
+; bluster:bluster_inst|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|tx_reg                      ; 1       ;
+; uart_tx_sb_ctrl:uart_tx_controller|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|tx_reg        ; 1       ;
+; bluster:bluster_inst|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|tx_data_ready               ; 11      ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[24]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[23]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[22]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[21]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[26]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[25]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[28]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[48]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[50]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[34]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[84]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[72]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[71]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[76]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[80]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[74]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[73]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[78]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[46]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[82]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[30]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[29]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[32]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[31]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[56]                                                             ; 2       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[58]                                                             ; 2       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[54]                                                             ; 2       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[52]                                                             ; 2       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[60]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[38]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[37]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[64]                                                             ; 2       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[68]                                                             ; 2       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[70]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[66]                                                             ; 2       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[62]                                                             ; 2       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[36]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[40]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[42]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[41]                                                             ; 1       ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[44]                                                             ; 1       ;
+; uart_tx_sb_ctrl:uart_tx_controller|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|tx_data_ready ; 5       ;
+; Total number of inverted registers = 45                                                                  ;         ;
++----------------------------------------------------------------------------------------------------------+---------+
+
+
++----------------------------------------------------------------------------------+
+; Registers Added for RAM Pass-Through Logic                                       ;
++----------------------------------------------+-----------------------------------+
+; Register Name                                ; RAM Name                          ;
++----------------------------------------------+-----------------------------------+
+; instr_mem:instmem|reg_instr_rtl_0_bypass[0]  ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[1]  ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[2]  ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[3]  ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[4]  ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[5]  ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[6]  ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[7]  ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[8]  ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[9]  ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[10] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[11] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[12] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[13] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[14] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[15] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[16] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[17] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[18] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[19] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[20] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[21] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[22] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[23] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[24] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[25] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[26] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[27] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[28] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[29] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[30] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[31] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[32] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[33] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[34] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[35] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[36] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[37] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[38] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[39] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[40] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[41] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[42] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[43] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[44] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[45] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[46] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[47] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[48] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[49] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[50] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[51] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[52] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[53] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[54] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[55] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[56] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[57] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[58] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[59] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[60] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[61] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[62] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[63] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[64] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[65] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[66] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[67] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[68] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[69] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[70] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[71] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[72] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[73] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[74] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[75] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[76] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[77] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[78] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[79] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[80] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[81] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[82] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[83] ; instr_mem:instmem|reg_instr_rtl_0 ;
+; instr_mem:instmem|reg_instr_rtl_0_bypass[84] ; instr_mem:instmem|reg_instr_rtl_0 ;
++----------------------------------------------+-----------------------------------+
+
+
++-------------------------------------------------------------------------+
+; Registers Packed Into Inferred Megafunctions                            ;
++-------------------------------------+----------------------------+------+
+; Register Name                       ; Megafunction               ; Type ;
++-------------------------------------+----------------------------+------+
+; data_mem:datamem|read_data_o[0..31] ; data_mem:datamem|ram_rtl_0 ; RAM  ;
++-------------------------------------+----------------------------+------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                                                           ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                                                 ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------------------------------------------------------------------------+
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |processor_system|uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|bit_cnt[2]    ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |processor_system|bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst|bit_cnt[2]                  ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |processor_system|hex_sb_ctrl:hex_controller|read_data_o[5]                                                                ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |processor_system|hex_sb_ctrl:hex_controller|hex7[3]                                                                       ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |processor_system|hex_sb_ctrl:hex_controller|hex6[0]                                                                       ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |processor_system|hex_sb_ctrl:hex_controller|hex5[0]                                                                       ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |processor_system|hex_sb_ctrl:hex_controller|hex4[2]                                                                       ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |processor_system|hex_sb_ctrl:hex_controller|hex3[2]                                                                       ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |processor_system|hex_sb_ctrl:hex_controller|hex2[2]                                                                       ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |processor_system|hex_sb_ctrl:hex_controller|hex1[3]                                                                       ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |processor_system|hex_sb_ctrl:hex_controller|hex0[1]                                                                       ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |processor_system|hex_sb_ctrl:hex_controller|bitmask[6]                                                                    ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |processor_system|bluster:bluster_inst|flash_addr[0][0]                                                                    ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 20 LEs               ; 20 LEs                 ; Yes        ; |processor_system|bluster:bluster_inst|data_addr_o[4]                                                                      ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |processor_system|bluster:bluster_inst|data_wdata_o[0]                                                                     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |processor_system|bluster:bluster_inst|data_wdata_o[10]                                                                    ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |processor_system|bluster:bluster_inst|data_wdata_o[22]                                                                    ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |processor_system|bluster:bluster_inst|data_wdata_o[30]                                                                    ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |processor_system|bluster:bluster_inst|flash_size[1][5]                                                                    ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |processor_system|processor_core:core|csr_controller:csr|mtvec_reg[4]                                                      ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |processor_system|processor_core:core|csr_controller:csr|mie_reg[24]                                                       ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |processor_system|processor_core:core|csr_controller:csr|mscratch_reg[27]                                                  ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |processor_system|bluster:bluster_inst|instr_wdata_o[5]                                                                    ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |processor_system|bluster:bluster_inst|instr_wdata_o[14]                                                                   ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |processor_system|bluster:bluster_inst|instr_wdata_o[21]                                                                   ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |processor_system|bluster:bluster_inst|instr_wdata_o[26]                                                                   ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |processor_system|bluster:bluster_inst|instr_addr_o[10]                                                                    ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |processor_system|uart_tx_sb_ctrl:uart_tx_controller|tx_data[7]                                                            ;
+; 3:1                ; 17 bits   ; 34 LEs        ; 17 LEs               ; 17 LEs                 ; Yes        ; |processor_system|uart_rx_sb_ctrl:uart_rx_controller|baudrate[14]                                                          ;
+; 3:1                ; 17 bits   ; 34 LEs        ; 17 LEs               ; 17 LEs                 ; Yes        ; |processor_system|uart_tx_sb_ctrl:uart_tx_controller|baudrate[4]                                                           ;
+; 4:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |processor_system|uart_tx_sb_ctrl:uart_tx_controller|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|cycle_cnt[23] ;
+; 4:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |processor_system|bluster:bluster_inst|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|cycle_cnt[19]               ;
+; 4:1                ; 9 bits    ; 18 LEs        ; 9 LEs                ; 9 LEs                  ; Yes        ; |processor_system|uart_rx_sb_ctrl:uart_rx_controller|read_data_o[9]                                                        ;
+; 4:1                ; 9 bits    ; 18 LEs        ; 9 LEs                ; 9 LEs                  ; Yes        ; |processor_system|uart_tx_sb_ctrl:uart_tx_controller|read_data_o[16]                                                       ;
+; 4:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; Yes        ; |processor_system|bluster:bluster_inst|release_cnt[12]                                                                     ;
+; 5:1                ; 21 bits   ; 63 LEs        ; 63 LEs               ; 0 LEs                  ; Yes        ; |processor_system|processor_core:core|pc[18]                                                                               ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 2 LEs                ; 4 LEs                  ; Yes        ; |processor_system|bluster:bluster_inst|pack_idx_data[1]                                                                    ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 2 LEs                ; 4 LEs                  ; Yes        ; |processor_system|bluster:bluster_inst|pack_idx_instr[1]                                                                   ;
+; 4:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; Yes        ; |processor_system|processor_core:core|csr_controller:csr|mepc_reg[27]                                                      ;
+; 4:1                ; 29 bits   ; 58 LEs        ; 29 LEs               ; 29 LEs                 ; Yes        ; |processor_system|processor_core:core|csr_controller:csr|mcause_reg[0]                                                     ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |processor_system|processor_core:core|csr_controller:csr|mcause_reg[31]                                                    ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 4 LEs                ; 8 LEs                  ; Yes        ; |processor_system|uart_tx_sb_ctrl:uart_tx_controller|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|bit_cnt[3]    ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 32 LEs               ; 64 LEs                 ; Yes        ; |processor_system|bluster:bluster_inst|flash_counter[3]                                                                    ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 4 LEs                ; 8 LEs                  ; Yes        ; |processor_system|bluster:bluster_inst|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|bit_cnt[1]                  ;
+; 5:1                ; 31 bits   ; 93 LEs        ; 31 LEs               ; 62 LEs                 ; Yes        ; |processor_system|bluster:bluster_inst|size_counter[25]                                                                    ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |processor_system|bluster:bluster_inst|msg_counter[3]                                                                      ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |processor_system|bluster:bluster_inst|msg_counter[1]                                                                      ;
+; 257:1              ; 4 bits    ; 684 LEs       ; 24 LEs               ; 660 LEs                ; Yes        ; |processor_system|hex_sb_ctrl:hex_controller|read_data_o[2]                                                                ;
+; 258:1              ; 7 bits    ; 1204 LEs      ; 14 LEs               ; 1190 LEs               ; Yes        ; |processor_system|uart_rx_sb_ctrl:uart_rx_controller|read_data_o[6]                                                        ;
+; 258:1              ; 7 bits    ; 1204 LEs      ; 14 LEs               ; 1190 LEs               ; Yes        ; |processor_system|uart_tx_sb_ctrl:uart_tx_controller|read_data_o[2]                                                        ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |processor_system|processor_core:core|adder1_second[1]                                                                     ;
+; 4:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; No         ; |processor_system|processor_core:core|Mux31                                                                                ;
+; 8:1                ; 5 bits    ; 25 LEs        ; 25 LEs               ; 0 LEs                  ; No         ; |processor_system|hex_sb_ctrl:hex_controller|hex_digits:hex_inst|Mux3                                                      ;
+; 5:1                ; 8 bits    ; 24 LEs        ; 16 LEs               ; 8 LEs                  ; No         ; |processor_system|processor_core:core|Mux69                                                                                ;
+; 8:1                ; 27 bits   ; 135 LEs       ; 54 LEs               ; 81 LEs                 ; No         ; |processor_system|processor_core:core|csr_controller:csr|Mux23                                                             ;
+; 8:1                ; 5 bits    ; 25 LEs        ; 20 LEs               ; 5 LEs                  ; No         ; |processor_system|processor_core:core|csr_controller:csr|Mux29                                                             ;
+; 4:1                ; 19 bits   ; 38 LEs        ; 38 LEs               ; 0 LEs                  ; No         ; |processor_system|processor_core:core|Mux37                                                                                ;
+; 5:1                ; 6 bits    ; 18 LEs        ; 12 LEs               ; 6 LEs                  ; No         ; |processor_system|processor_core:core|Mux56                                                                                ;
+; 6:1                ; 4 bits    ; 16 LEs        ; 12 LEs               ; 4 LEs                  ; No         ; |processor_system|processor_core:core|Mux87                                                                                ;
+; 5:1                ; 10 bits   ; 30 LEs        ; 30 LEs               ; 0 LEs                  ; No         ; |processor_system|processor_core:core|pc                                                                                   ;
+; 6:1                ; 4 bits    ; 16 LEs        ; 12 LEs               ; 4 LEs                  ; No         ; |processor_system|processor_core:core|Mux59                                                                                ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 96 LEs               ; 0 LEs                  ; No         ; |processor_system|processor_core:core|csr_controller:csr|Selector4                                                         ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 2 LEs                ; 6 LEs                  ; No         ; |processor_system|processor_core:core|decoder:decoder|Selector2                                                            ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 24 LEs               ; 32 LEs                 ; No         ; |processor_system|perif_wd[28]                                                                                             ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; No         ; |processor_system|perif_wd[19]                                                                                             ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; No         ; |processor_system|perif_wd[13]                                                                                             ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; No         ; |processor_system|perif_wd[6]                                                                                              ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; No         ; |processor_system|uart_tx_sb_ctrl:uart_tx_controller|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|Selector5     ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; No         ; |processor_system|bluster:bluster_inst|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|Selector5                   ;
+; 8:1                ; 2 bits    ; 10 LEs        ; 4 LEs                ; 6 LEs                  ; No         ; |processor_system|uart_tx_sb_ctrl:uart_tx_controller|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|Selector4     ;
+; 8:1                ; 2 bits    ; 10 LEs        ; 4 LEs                ; 6 LEs                  ; No         ; |processor_system|bluster:bluster_inst|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst|Selector4                   ;
+; 256:1              ; 9 bits    ; 1530 LEs      ; 18 LEs               ; 1512 LEs               ; No         ; |processor_system|Selector17                                                                                               ;
+; 35:1               ; 4 bits    ; 92 LEs        ; 32 LEs               ; 60 LEs                 ; No         ; |processor_system|processor_core:core|alu:alu|Mux22                                                                        ;
+; 37:1               ; 4 bits    ; 96 LEs        ; 40 LEs               ; 56 LEs                 ; No         ; |processor_system|processor_core:core|alu:alu|Mux6                                                                         ;
+; 36:1               ; 4 bits    ; 96 LEs        ; 36 LEs               ; 60 LEs                 ; No         ; |processor_system|processor_core:core|alu:alu|Mux25                                                                        ;
+; 38:1               ; 2 bits    ; 50 LEs        ; 18 LEs               ; 32 LEs                 ; No         ; |processor_system|processor_core:core|alu:alu|Mux3                                                                         ;
+; 37:1               ; 2 bits    ; 48 LEs        ; 20 LEs               ; 28 LEs                 ; No         ; |processor_system|processor_core:core|alu:alu|Mux29                                                                        ;
+; 39:1               ; 7 bits    ; 182 LEs       ; 70 LEs               ; 112 LEs                ; No         ; |processor_system|processor_core:core|Mux76                                                                                ;
+; 39:1               ; 4 bits    ; 104 LEs       ; 44 LEs               ; 60 LEs                 ; No         ; |processor_system|processor_core:core|Mux80                                                                                ;
+; 261:1              ; 7 bits    ; 1218 LEs      ; 35 LEs               ; 1183 LEs               ; No         ; |processor_system|processor_core:core|Mux92                                                                                ;
+; 13:1               ; 5 bits    ; 40 LEs        ; 25 LEs               ; 15 LEs                 ; No         ; |processor_system|bluster:bluster_inst|state                                                                               ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------+
+; Source assignments for instr_mem:instmem|altsyncram:reg_instr_rtl_0|altsyncram_arl1:auto_generated ;
++---------------------------------+--------------------+------+--------------------------------------+
+; Assignment                      ; Value              ; From ; To                                   ;
++---------------------------------+--------------------+------+--------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                    ;
++---------------------------------+--------------------+------+--------------------------------------+
+
+
++---------------------------------------------------------------------------------------------+
+; Source assignments for data_mem:datamem|altsyncram:ram_rtl_0|altsyncram_bca1:auto_generated ;
++---------------------------------+--------------------+------+-------------------------------+
+; Assignment                      ; Value              ; From ; To                            ;
++---------------------------------+--------------------+------+-------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                             ;
++---------------------------------+--------------------+------+-------------------------------+
+
+
++-------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: bluster:bluster_inst ;
++----------------+-------+------------------------------------------+
+; Parameter Name ; Value ; Type                                     ;
++----------------+-------+------------------------------------------+
+; RELEASE_DELAY  ; 100   ; Signed Integer                           ;
++----------------+-------+------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: bluster:bluster_inst|uart_rx_working_wrapper:rx ;
++----------------+-------+---------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                ;
++----------------+-------+---------------------------------------------------------------------+
+; CLK_FRE        ; 50    ; Signed Integer                                                      ;
++----------------+-------+---------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst ;
++----------------+--------+-------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value  ; Type                                                                                            ;
++----------------+--------+-------------------------------------------------------------------------------------------------+
+; CLK_FRE        ; 50     ; Signed Integer                                                                                  ;
+; BAUD_RATE      ; 115200 ; Signed Integer                                                                                  ;
++----------------+--------+-------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: bluster:bluster_inst|uart_tx_working_wrapper:tx ;
++----------------+----------+------------------------------------------------------------------+
+; Parameter Name ; Value    ; Type                                                             ;
++----------------+----------+------------------------------------------------------------------+
+; CLK_HZ         ; 50000000 ; Signed Integer                                                   ;
++----------------+----------+------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: bluster:bluster_inst|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst ;
++----------------+----------+-----------------------------------------------------------------------------------------------+
+; Parameter Name ; Value    ; Type                                                                                          ;
++----------------+----------+-----------------------------------------------------------------------------------------------+
+; CLK_HZ         ; 50000000 ; Signed Integer                                                                                ;
+; BAUD_RATE      ; 115200   ; Signed Integer                                                                                ;
++----------------+----------+-----------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: hex_sb_ctrl:hex_controller ;
++----------------+-------+------------------------------------------------+
+; Parameter Name ; Value ; Type                                           ;
++----------------+-------+------------------------------------------------+
+; REVERSE_BITS   ; 1     ; Unsigned Binary                                ;
+; COMMON_ANODE   ; 0     ; Unsigned Binary                                ;
++----------------+-------+------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: hex_sb_ctrl:hex_controller|hex_digits:hex_inst ;
++----------------+-------+--------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                               ;
++----------------+-------+--------------------------------------------------------------------+
+; REVERSE_BITS   ; 1     ; Unsigned Binary                                                    ;
+; COMMON_ANODE   ; 0     ; Unsigned Binary                                                    ;
++----------------+-------+--------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx ;
++----------------+-------+-----------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                              ;
++----------------+-------+-----------------------------------------------------------------------------------+
+; CLK_FRE        ; 50    ; Signed Integer                                                                    ;
++----------------+-------+-----------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst ;
++----------------+--------+---------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value  ; Type                                                                                                          ;
++----------------+--------+---------------------------------------------------------------------------------------------------------------+
+; CLK_FRE        ; 50     ; Signed Integer                                                                                                ;
+; BAUD_RATE      ; 115200 ; Signed Integer                                                                                                ;
++----------------+--------+---------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: uart_tx_sb_ctrl:uart_tx_controller|uart_tx_working_wrapper:tx ;
++----------------+----------+--------------------------------------------------------------------------------+
+; Parameter Name ; Value    ; Type                                                                           ;
++----------------+----------+--------------------------------------------------------------------------------+
+; CLK_HZ         ; 50000000 ; Signed Integer                                                                 ;
++----------------+----------+--------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: uart_tx_sb_ctrl:uart_tx_controller|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst ;
++----------------+----------+-------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value    ; Type                                                                                                        ;
++----------------+----------+-------------------------------------------------------------------------------------------------------------+
+; CLK_HZ         ; 50000000 ; Signed Integer                                                                                              ;
+; BAUD_RATE      ; 115200   ; Signed Integer                                                                                              ;
++----------------+----------+-------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: instr_mem:instmem|altsyncram:reg_instr_rtl_0             ;
++------------------------------------+-----------------------------------------------------+----------------+
+; Parameter Name                     ; Value                                               ; Type           ;
++------------------------------------+-----------------------------------------------------+----------------+
+; BYTE_SIZE_BLOCK                    ; 8                                                   ; Untyped        ;
+; AUTO_CARRY_CHAINS                  ; ON                                                  ; AUTO_CARRY     ;
+; IGNORE_CARRY_BUFFERS               ; OFF                                                 ; IGNORE_CARRY   ;
+; AUTO_CASCADE_CHAINS                ; ON                                                  ; AUTO_CASCADE   ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                                                 ; IGNORE_CASCADE ;
+; WIDTH_BYTEENA                      ; 1                                                   ; Untyped        ;
+; OPERATION_MODE                     ; DUAL_PORT                                           ; Untyped        ;
+; WIDTH_A                            ; 32                                                  ; Untyped        ;
+; WIDTHAD_A                          ; 10                                                  ; Untyped        ;
+; NUMWORDS_A                         ; 1024                                                ; Untyped        ;
+; OUTDATA_REG_A                      ; UNREGISTERED                                        ; Untyped        ;
+; ADDRESS_ACLR_A                     ; NONE                                                ; Untyped        ;
+; OUTDATA_ACLR_A                     ; NONE                                                ; Untyped        ;
+; WRCONTROL_ACLR_A                   ; NONE                                                ; Untyped        ;
+; INDATA_ACLR_A                      ; NONE                                                ; Untyped        ;
+; BYTEENA_ACLR_A                     ; NONE                                                ; Untyped        ;
+; WIDTH_B                            ; 32                                                  ; Untyped        ;
+; WIDTHAD_B                          ; 10                                                  ; Untyped        ;
+; NUMWORDS_B                         ; 1024                                                ; Untyped        ;
+; INDATA_REG_B                       ; CLOCK1                                              ; Untyped        ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1                                              ; Untyped        ;
+; RDCONTROL_REG_B                    ; CLOCK1                                              ; Untyped        ;
+; ADDRESS_REG_B                      ; CLOCK0                                              ; Untyped        ;
+; OUTDATA_REG_B                      ; UNREGISTERED                                        ; Untyped        ;
+; BYTEENA_REG_B                      ; CLOCK1                                              ; Untyped        ;
+; INDATA_ACLR_B                      ; NONE                                                ; Untyped        ;
+; WRCONTROL_ACLR_B                   ; NONE                                                ; Untyped        ;
+; ADDRESS_ACLR_B                     ; NONE                                                ; Untyped        ;
+; OUTDATA_ACLR_B                     ; NONE                                                ; Untyped        ;
+; RDCONTROL_ACLR_B                   ; NONE                                                ; Untyped        ;
+; BYTEENA_ACLR_B                     ; NONE                                                ; Untyped        ;
+; WIDTH_BYTEENA_A                    ; 1                                                   ; Untyped        ;
+; WIDTH_BYTEENA_B                    ; 1                                                   ; Untyped        ;
+; RAM_BLOCK_TYPE                     ; M9K                                                 ; Untyped        ;
+; BYTE_SIZE                          ; 8                                                   ; Untyped        ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                           ; Untyped        ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ                                ; Untyped        ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ                                ; Untyped        ;
+; INIT_FILE                          ; db/processor_system.ram0_instr_mem_8ff0214b.hdl.mif ; Untyped        ;
+; INIT_FILE_LAYOUT                   ; PORT_A                                              ; Untyped        ;
+; MAXIMUM_DEPTH                      ; 0                                                   ; Untyped        ;
+; CLOCK_ENABLE_INPUT_A               ; NORMAL                                              ; Untyped        ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL                                              ; Untyped        ;
+; CLOCK_ENABLE_OUTPUT_A              ; NORMAL                                              ; Untyped        ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL                                              ; Untyped        ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN                                     ; Untyped        ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN                                     ; Untyped        ;
+; ENABLE_ECC                         ; FALSE                                               ; Untyped        ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                                               ; Untyped        ;
+; WIDTH_ECCSTATUS                    ; 3                                                   ; Untyped        ;
+; DEVICE_FAMILY                      ; Cyclone IV E                                        ; Untyped        ;
+; CBXI_PARAMETER                     ; altsyncram_arl1                                     ; Untyped        ;
++------------------------------------+-----------------------------------------------------+----------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: data_mem:datamem|altsyncram:ram_rtl_0 ;
++------------------------------------+----------------------+----------------------------+
+; Parameter Name                     ; Value                ; Type                       ;
++------------------------------------+----------------------+----------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                    ; Untyped                    ;
+; AUTO_CARRY_CHAINS                  ; ON                   ; AUTO_CARRY                 ;
+; IGNORE_CARRY_BUFFERS               ; OFF                  ; IGNORE_CARRY               ;
+; AUTO_CASCADE_CHAINS                ; ON                   ; AUTO_CASCADE               ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                  ; IGNORE_CASCADE             ;
+; WIDTH_BYTEENA                      ; 1                    ; Untyped                    ;
+; OPERATION_MODE                     ; SINGLE_PORT          ; Untyped                    ;
+; WIDTH_A                            ; 32                   ; Untyped                    ;
+; WIDTHAD_A                          ; 10                   ; Untyped                    ;
+; NUMWORDS_A                         ; 1024                 ; Untyped                    ;
+; OUTDATA_REG_A                      ; UNREGISTERED         ; Untyped                    ;
+; ADDRESS_ACLR_A                     ; NONE                 ; Untyped                    ;
+; OUTDATA_ACLR_A                     ; NONE                 ; Untyped                    ;
+; WRCONTROL_ACLR_A                   ; NONE                 ; Untyped                    ;
+; INDATA_ACLR_A                      ; NONE                 ; Untyped                    ;
+; BYTEENA_ACLR_A                     ; NONE                 ; Untyped                    ;
+; WIDTH_B                            ; 1                    ; Untyped                    ;
+; WIDTHAD_B                          ; 1                    ; Untyped                    ;
+; NUMWORDS_B                         ; 1                    ; Untyped                    ;
+; INDATA_REG_B                       ; CLOCK1               ; Untyped                    ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1               ; Untyped                    ;
+; RDCONTROL_REG_B                    ; CLOCK1               ; Untyped                    ;
+; ADDRESS_REG_B                      ; CLOCK1               ; Untyped                    ;
+; OUTDATA_REG_B                      ; UNREGISTERED         ; Untyped                    ;
+; BYTEENA_REG_B                      ; CLOCK1               ; Untyped                    ;
+; INDATA_ACLR_B                      ; NONE                 ; Untyped                    ;
+; WRCONTROL_ACLR_B                   ; NONE                 ; Untyped                    ;
+; ADDRESS_ACLR_B                     ; NONE                 ; Untyped                    ;
+; OUTDATA_ACLR_B                     ; NONE                 ; Untyped                    ;
+; RDCONTROL_ACLR_B                   ; NONE                 ; Untyped                    ;
+; BYTEENA_ACLR_B                     ; NONE                 ; Untyped                    ;
+; WIDTH_BYTEENA_A                    ; 1                    ; Untyped                    ;
+; WIDTH_BYTEENA_B                    ; 1                    ; Untyped                    ;
+; RAM_BLOCK_TYPE                     ; M9K                  ; Untyped                    ;
+; BYTE_SIZE                          ; 8                    ; Untyped                    ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE            ; Untyped                    ;
+; READ_DURING_WRITE_MODE_PORT_A      ; OLD_DATA             ; Untyped                    ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                    ;
+; INIT_FILE                          ; UNUSED               ; Untyped                    ;
+; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                    ;
+; MAXIMUM_DEPTH                      ; 0                    ; Untyped                    ;
+; CLOCK_ENABLE_INPUT_A               ; NORMAL               ; Untyped                    ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL               ; Untyped                    ;
+; CLOCK_ENABLE_OUTPUT_A              ; NORMAL               ; Untyped                    ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL               ; Untyped                    ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN      ; Untyped                    ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN      ; Untyped                    ;
+; ENABLE_ECC                         ; FALSE                ; Untyped                    ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                ; Untyped                    ;
+; WIDTH_ECCSTATUS                    ; 3                    ; Untyped                    ;
+; DEVICE_FAMILY                      ; Cyclone IV E         ; Untyped                    ;
+; CBXI_PARAMETER                     ; altsyncram_bca1      ; Untyped                    ;
++------------------------------------+----------------------+----------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------+
+; altsyncram Parameter Settings by Entity Instance                                         ;
++-------------------------------------------+----------------------------------------------+
+; Name                                      ; Value                                        ;
++-------------------------------------------+----------------------------------------------+
+; Number of entity instances                ; 2                                            ;
+; Entity Instance                           ; instr_mem:instmem|altsyncram:reg_instr_rtl_0 ;
+;     -- OPERATION_MODE                     ; DUAL_PORT                                    ;
+;     -- WIDTH_A                            ; 32                                           ;
+;     -- NUMWORDS_A                         ; 1024                                         ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                 ;
+;     -- WIDTH_B                            ; 32                                           ;
+;     -- NUMWORDS_B                         ; 1024                                         ;
+;     -- ADDRESS_REG_B                      ; CLOCK0                                       ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                 ;
+;     -- RAM_BLOCK_TYPE                     ; M9K                                          ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                    ;
+; Entity Instance                           ; data_mem:datamem|altsyncram:ram_rtl_0        ;
+;     -- OPERATION_MODE                     ; SINGLE_PORT                                  ;
+;     -- WIDTH_A                            ; 32                                           ;
+;     -- NUMWORDS_A                         ; 1024                                         ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                 ;
+;     -- WIDTH_B                            ; 1                                            ;
+;     -- NUMWORDS_B                         ; 1                                            ;
+;     -- ADDRESS_REG_B                      ; CLOCK1                                       ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                 ;
+;     -- RAM_BLOCK_TYPE                     ; M9K                                          ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                    ;
++-------------------------------------------+----------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "uart_tx_sb_ctrl:uart_tx_controller|uart_tx_working_wrapper:tx" ;
++-------------+-------+----------+----------------------------------------------------------+
+; Port        ; Type  ; Severity ; Details                                                  ;
++-------------+-------+----------+----------------------------------------------------------+
+; parity_en_i ; Input ; Info     ; Stuck at GND                                             ;
+; stopbit_i   ; Input ; Info     ; Stuck at VCC                                             ;
++-------------+-------+----------+----------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "uart_tx_sb_ctrl:uart_tx_controller"                                                                         ;
++---------+--------+----------+----------------------------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                                                  ;
++---------+--------+----------+----------------------------------------------------------------------------------------------------------+
+; ready_o ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+----------------------------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "uart_rx_sb_ctrl:uart_rx_controller|uart_rx_working_wrapper:rx" ;
++-------------+-------+----------+----------------------------------------------------------+
+; Port        ; Type  ; Severity ; Details                                                  ;
++-------------+-------+----------+----------------------------------------------------------+
+; parity_en_i ; Input ; Info     ; Stuck at GND                                             ;
+; stopbit_i   ; Input ; Info     ; Stuck at VCC                                             ;
++-------------+-------+----------+----------------------------------------------------------+
+
+
++--------------------------------------------------+
+; Port Connectivity Checks: "data_mem:datamem"     ;
++----------------+-------+----------+--------------+
+; Port           ; Type  ; Severity ; Details      ;
++----------------+-------+----------+--------------+
+; addr_i[31..24] ; Input ; Info     ; Stuck at GND ;
++----------------+-------+----------+--------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "processor_core:core|csr_controller:csr"                                                          ;
++-------------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port              ; Type   ; Severity ; Details                                                                             ;
++-------------------+--------+----------+-------------------------------------------------------------------------------------+
+; imm_data_i[31..5] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; mie_o[31..1]      ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-------------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "processor_core:core|fulladder32:adder2"                                                                     ;
++---------+--------+----------+----------------------------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                                                  ;
++---------+--------+----------+----------------------------------------------------------------------------------------------------------+
+; carry_i ; Input  ; Info     ; Stuck at GND                                                                                             ;
+; carry_o ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+----------------------------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "processor_core:core|fulladder32:adder1"                                                                     ;
++---------+--------+----------+----------------------------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                                                  ;
++---------+--------+----------+----------------------------------------------------------------------------------------------------------+
+; b_i[0]  ; Input  ; Info     ; Stuck at GND                                                                                             ;
+; carry_i ; Input  ; Info     ; Stuck at GND                                                                                             ;
+; carry_o ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+----------------------------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "processor_core:core|alu:alu|fulladder32:adder"                                                              ;
++---------+--------+----------+----------------------------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                                                  ;
++---------+--------+----------+----------------------------------------------------------------------------------------------------------+
+; carry_i ; Input  ; Info     ; Stuck at GND                                                                                             ;
+; carry_o ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+----------------------------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------+
+; Port Connectivity Checks: "bluster:bluster_inst|uart_tx_working_wrapper:tx" ;
++--------------------+-------+----------+-------------------------------------+
+; Port               ; Type  ; Severity ; Details                             ;
++--------------------+-------+----------+-------------------------------------+
+; baudrate_i[16..14] ; Input ; Info     ; Stuck at VCC                        ;
+; baudrate_i[13..10] ; Input ; Info     ; Stuck at GND                        ;
+; baudrate_i[8..0]   ; Input ; Info     ; Stuck at GND                        ;
+; baudrate_i[9]      ; Input ; Info     ; Stuck at VCC                        ;
+; parity_en_i        ; Input ; Info     ; Stuck at VCC                        ;
+; stopbit_i          ; Input ; Info     ; Stuck at VCC                        ;
++--------------------+-------+----------+-------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst" ;
++---------------+-------+----------+-----------------------------------------------------------------------+
+; Port          ; Type  ; Severity ; Details                                                               ;
++---------------+-------+----------+-----------------------------------------------------------------------+
+; rx_data_ready ; Input ; Info     ; Stuck at VCC                                                          ;
++---------------+-------+----------+-----------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------+
+; Port Connectivity Checks: "bluster:bluster_inst|uart_rx_working_wrapper:rx" ;
++--------------------+-------+----------+-------------------------------------+
+; Port               ; Type  ; Severity ; Details                             ;
++--------------------+-------+----------+-------------------------------------+
+; baudrate_i[16..14] ; Input ; Info     ; Stuck at VCC                        ;
+; baudrate_i[13..10] ; Input ; Info     ; Stuck at GND                        ;
+; baudrate_i[8..0]   ; Input ; Info     ; Stuck at GND                        ;
+; baudrate_i[9]      ; Input ; Info     ; Stuck at VCC                        ;
+; parity_en_i        ; Input ; Info     ; Stuck at VCC                        ;
+; stopbit_i          ; Input ; Info     ; Stuck at VCC                        ;
++--------------------+-------+----------+-------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 40                          ;
+; cycloneiii_ff         ; 1862                        ;
+;     CLR               ; 40                          ;
+;     CLR SCLR          ; 26                          ;
+;     ENA               ; 1478                        ;
+;     ENA CLR           ; 19                          ;
+;     ENA CLR SCLR      ; 64                          ;
+;     ENA CLR SCLR SLD  ; 1                           ;
+;     ENA CLR SLD       ; 7                           ;
+;     ENA SCLR          ; 58                          ;
+;     ENA SLD           ; 32                          ;
+;     SCLR              ; 10                          ;
+;     SCLR SLD          ; 36                          ;
+;     SLD               ; 3                           ;
+;     plain             ; 88                          ;
+; cycloneiii_lcell_comb ; 4279                        ;
+;     arith             ; 339                         ;
+;         2 data inputs ; 215                         ;
+;         3 data inputs ; 124                         ;
+;     normal            ; 3940                        ;
+;         0 data inputs ; 1                           ;
+;         1 data inputs ; 30                          ;
+;         2 data inputs ; 253                         ;
+;         3 data inputs ; 502                         ;
+;         4 data inputs ; 3154                        ;
+; cycloneiii_ram_block  ; 64                          ;
+;                       ;                             ;
+; Max LUT depth         ; 48.00                       ;
+; Average LUT depth     ; 27.82                       ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:09     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+    Info: Processing started: Thu Oct 16 19:25:21 2025
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off processor_system -c processor_system
+Info (20030): Parallel compilation is enabled and will use 8 of the 8 processors detected
+Info (12021): Found 1 design units, including 0 entities, in source file peripheral_pkg.sv
+    Info (12022): Found design unit 1: peripheral_pkg (SystemVerilog) File: C:/RISC-V/RISC-V_processor_git1/peripheral_pkg.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file bluster.sv
+    Info (12023): Found entity 1: bluster File: C:/RISC-V/RISC-V_processor_git1/bluster.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file tb_processor_system_diagnostic.sv
+    Info (12023): Found entity 1: tb_processor_system_diagnostic File: C:/RISC-V/RISC-V_processor_git1/tb_processor_system_diagnostic.sv Line: 3
+Warning (12019): Can't analyze file -- file tb_csr_debug.sv is missing
+Info (12021): Found 1 design units, including 1 entities, in source file uart_tx_working_wrapper.sv
+    Info (12023): Found entity 1: uart_tx_working_wrapper File: C:/RISC-V/RISC-V_processor_git1/uart_tx_working_wrapper.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file uart_tx_working.sv
+    Info (12023): Found entity 1: uart_tx_working File: C:/RISC-V/RISC-V_processor_git1/uart_tx_working.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file uart_tx_sb_ctrl.sv
+    Info (12023): Found entity 1: uart_tx_sb_ctrl File: C:/RISC-V/RISC-V_processor_git1/uart_tx_sb_ctrl.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file tb_uart_tx_simple.sv
+    Info (12023): Found entity 1: tb_uart_tx_simple File: C:/RISC-V/RISC-V_processor_git1/tb_uart_tx_simple.sv Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file sys_clk_passthrough.sv
+    Info (12023): Found entity 1: sys_clk_passthrough File: C:/RISC-V/RISC-V_processor_git1/sys_clk_passthrough.sv Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file uart_rx_working_wrapper.sv
+    Info (12023): Found entity 1: uart_rx_working_wrapper File: C:/RISC-V/RISC-V_processor_git1/uart_rx_working_wrapper.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file uart_rx_working.sv
+    Info (12023): Found entity 1: uart_rx_working File: C:/RISC-V/RISC-V_processor_git1/uart_rx_working.sv Line: 1
+Warning (12019): Can't analyze file -- file tb_uart_simple.sv is missing
+Info (12021): Found 1 design units, including 1 entities, in source file tb_processor_system.sv
+    Info (12023): Found entity 1: tb_processor_system File: C:/RISC-V/RISC-V_processor_git1/tb_processor_system.sv Line: 3
+Info (12021): Found 1 design units, including 0 entities, in source file memory_pkg.sv
+    Info (12022): Found design unit 1: memory_pkg (SystemVerilog) File: C:/RISC-V/RISC-V_processor_git1/memory_pkg.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file rf_riscv.sv
+    Info (12023): Found entity 1: rf_riscv File: C:/RISC-V/RISC-V_processor_git1/rf_riscv.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file uart_rx_sb_ctrl.sv
+    Info (12023): Found entity 1: uart_rx_sb_ctrl File: C:/RISC-V/RISC-V_processor_git1/uart_rx_sb_ctrl.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file processor_system.sv
+    Info (12023): Found entity 1: processor_system File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 1
+Info (12021): Found 1 design units, including 0 entities, in source file riscv_pkg.sv
+    Info (12022): Found design unit 1: riscv_pkg (SystemVerilog) File: C:/RISC-V/RISC-V_processor_git1/riscv_pkg.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file lsu.sv
+    Info (12023): Found entity 1: lsu File: C:/RISC-V/RISC-V_processor_git1/lsu.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file processor_core.sv
+    Info (12023): Found entity 1: processor_core File: C:/RISC-V/RISC-V_processor_git1/processor_core.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file ps2_sb_ctrl.sv
+    Info (12023): Found entity 1: ps2_sb_ctrl File: C:/RISC-V/RISC-V_processor_git1/ps2_sb_ctrl.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file interrupt_controller.sv
+    Info (12023): Found entity 1: interrupt_controller File: C:/RISC-V/RISC-V_processor_git1/interrupt_controller.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file instr_mem.sv
+    Info (12023): Found entity 1: instr_mem File: C:/RISC-V/RISC-V_processor_git1/instr_mem.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file hex_sb_ctrl.sv
+    Info (12023): Found entity 1: hex_sb_ctrl File: C:/RISC-V/RISC-V_processor_git1/hex_sb_ctrl.sv Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file hex_digits.sv
+    Info (12023): Found entity 1: hex_digits File: C:/RISC-V/RISC-V_processor_git1/hex_digits.sv Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file fulladder32.sv
+    Info (12023): Found entity 1: fulladder32 File: C:/RISC-V/RISC-V_processor_git1/fulladder32.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file fulladder.sv
+    Info (12023): Found entity 1: fulladder File: C:/RISC-V/RISC-V_processor_git1/fulladder.sv Line: 1
+Info (12021): Found 1 design units, including 0 entities, in source file filenames_pkg.sv
+    Info (12022): Found design unit 1: filenames_pkg (SystemVerilog) File: C:/RISC-V/RISC-V_processor_git1/filenames_pkg.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file decoder.sv
+    Info (12023): Found entity 1: decoder File: C:/RISC-V/RISC-V_processor_git1/decoder.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file data_mem.sv
+    Info (12023): Found entity 1: data_mem File: C:/RISC-V/RISC-V_processor_git1/data_mem.sv Line: 1
+Info (12021): Found 1 design units, including 0 entities, in source file csr_pkg.sv
+    Info (12022): Found design unit 1: csr_pkg (SystemVerilog) File: C:/RISC-V/RISC-V_processor_git1/csr_pkg.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file csr_controller.sv
+    Info (12023): Found entity 1: csr_controller File: C:/RISC-V/RISC-V_processor_git1/csr_controller.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file alu.sv
+    Info (12023): Found entity 1: alu File: C:/RISC-V/RISC-V_processor_git1/alu.sv Line: 1
+Info (12021): Found 1 design units, including 0 entities, in source file alu_opcodes_pkg.sv
+    Info (12022): Found design unit 1: alu_opcodes_pkg (SystemVerilog) File: C:/RISC-V/RISC-V_processor_git1/alu_opcodes_pkg.sv Line: 1
+Info (12127): Elaborating entity "processor_system" for the top level hierarchy
+Warning (10230): Verilog HDL assignment warning at processor_system.sv(261): truncated value with size 32 to match size of target (8) File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 261
+Info (12128): Elaborating entity "instr_mem" for hierarchy "instr_mem:instmem" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 134
+Warning (10850): Verilog HDL warning at instr_mem.sv(18): number of words (38) in memory file does not match the number of elements in the address range [0:1023] File: C:/RISC-V/RISC-V_processor_git1/instr_mem.sv Line: 18
+Info (12128): Elaborating entity "bluster" for hierarchy "bluster:bluster_inst" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 152
+Warning (10270): Verilog HDL Case Statement warning at bluster.sv(123): incomplete case statement has no default case item File: C:/RISC-V/RISC-V_processor_git1/bluster.sv Line: 123
+Info (10264): Verilog HDL Case Statement information at bluster.sv(123): all case item expressions in this case statement are onehot File: C:/RISC-V/RISC-V_processor_git1/bluster.sv Line: 123
+Warning (10230): Verilog HDL assignment warning at bluster.sv(159): truncated value with size 32 to match size of target (6) File: C:/RISC-V/RISC-V_processor_git1/bluster.sv Line: 159
+Warning (10230): Verilog HDL assignment warning at bluster.sv(167): truncated value with size 32 to match size of target (6) File: C:/RISC-V/RISC-V_processor_git1/bluster.sv Line: 167
+Warning (10230): Verilog HDL assignment warning at bluster.sv(181): truncated value with size 32 to match size of target (6) File: C:/RISC-V/RISC-V_processor_git1/bluster.sv Line: 181
+Warning (10230): Verilog HDL assignment warning at bluster.sv(195): truncated value with size 32 to match size of target (6) File: C:/RISC-V/RISC-V_processor_git1/bluster.sv Line: 195
+Info (10264): Verilog HDL Case Statement information at bluster.sv(163): all case item expressions in this case statement are onehot File: C:/RISC-V/RISC-V_processor_git1/bluster.sv Line: 163
+Info (12128): Elaborating entity "uart_rx_working_wrapper" for hierarchy "bluster:bluster_inst|uart_rx_working_wrapper:rx" File: C:/RISC-V/RISC-V_processor_git1/bluster.sv Line: 95
+Info (12128): Elaborating entity "uart_rx_working" for hierarchy "bluster:bluster_inst|uart_rx_working_wrapper:rx|uart_rx_working:uart_rx_inst" File: C:/RISC-V/RISC-V_processor_git1/uart_rx_working_wrapper.sv Line: 31
+Info (12128): Elaborating entity "uart_tx_working_wrapper" for hierarchy "bluster:bluster_inst|uart_tx_working_wrapper:tx" File: C:/RISC-V/RISC-V_processor_git1/bluster.sv Line: 107
+Info (12128): Elaborating entity "uart_tx_working" for hierarchy "bluster:bluster_inst|uart_tx_working_wrapper:tx|uart_tx_working:uart_tx_inst" File: C:/RISC-V/RISC-V_processor_git1/uart_tx_working_wrapper.sv Line: 30
+Warning (10230): Verilog HDL assignment warning at uart_tx_working.sv(70): truncated value with size 32 to match size of target (4) File: C:/RISC-V/RISC-V_processor_git1/uart_tx_working.sv Line: 70
+Info (12128): Elaborating entity "processor_core" for hierarchy "processor_core:core" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 175
+Info (12128): Elaborating entity "decoder" for hierarchy "processor_core:core|decoder:decoder" File: C:/RISC-V/RISC-V_processor_git1/processor_core.sv Line: 161
+Info (12128): Elaborating entity "rf_riscv" for hierarchy "processor_core:core|rf_riscv:rf" File: C:/RISC-V/RISC-V_processor_git1/processor_core.sv Line: 175
+Info (12128): Elaborating entity "alu" for hierarchy "processor_core:core|alu:alu" File: C:/RISC-V/RISC-V_processor_git1/processor_core.sv Line: 183
+Info (12128): Elaborating entity "fulladder32" for hierarchy "processor_core:core|alu:alu|fulladder32:adder" File: C:/RISC-V/RISC-V_processor_git1/alu.sv Line: 16
+Info (12128): Elaborating entity "fulladder" for hierarchy "processor_core:core|alu:alu|fulladder32:adder|fulladder:fulladder[0].inst" File: C:/RISC-V/RISC-V_processor_git1/fulladder32.sv Line: 21
+Info (12128): Elaborating entity "csr_controller" for hierarchy "processor_core:core|csr_controller:csr" File: C:/RISC-V/RISC-V_processor_git1/processor_core.sv Line: 215
+Info (12128): Elaborating entity "interrupt_controller" for hierarchy "processor_core:core|interrupt_controller:irq_controller" File: C:/RISC-V/RISC-V_processor_git1/processor_core.sv Line: 228
+Info (12128): Elaborating entity "lsu" for hierarchy "lsu:lsu" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 196
+Info (12128): Elaborating entity "data_mem" for hierarchy "data_mem:datamem" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 208
+Info (12128): Elaborating entity "hex_sb_ctrl" for hierarchy "hex_sb_ctrl:hex_controller" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 223
+Info (12128): Elaborating entity "hex_digits" for hierarchy "hex_sb_ctrl:hex_controller|hex_digits:hex_inst" File: C:/RISC-V/RISC-V_processor_git1/hex_sb_ctrl.sv Line: 87
+Warning (10230): Verilog HDL assignment warning at hex_digits.sv(49): truncated value with size 32 to match size of target (10) File: C:/RISC-V/RISC-V_processor_git1/hex_digits.sv Line: 49
+Warning (10230): Verilog HDL assignment warning at hex_digits.sv(52): truncated value with size 32 to match size of target (3) File: C:/RISC-V/RISC-V_processor_git1/hex_digits.sv Line: 52
+Info (12128): Elaborating entity "uart_rx_sb_ctrl" for hierarchy "uart_rx_sb_ctrl:uart_rx_controller" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 238
+Info (12128): Elaborating entity "uart_tx_sb_ctrl" for hierarchy "uart_tx_sb_ctrl:uart_tx_controller" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 250
+Warning (127007): Memory Initialization File or Hexadecimal (Intel-Format) File "C:/RISC-V/RISC-V_processor_git1/db/processor_system.ram0_instr_mem_8ff0214b.hdl.mif" contains "don't care" values -- overwriting them with 0s
+Warning (276020): Inferred RAM node "instr_mem:instmem|reg_instr_rtl_0" from synchronous design logic.  Pass-through logic has been added to match the read-during-write behavior of the original design.
+Info (276014): Found 1 instances of uninferred RAM logic
+    Info (276007): RAM logic "processor_core:core|rf_riscv:rf|rf_mem" is uninferred due to asynchronous read logic File: C:/RISC-V/RISC-V_processor_git1/rf_riscv.sv Line: 14
+Info (19000): Inferred 2 megafunctions from design logic
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "instr_mem:instmem|reg_instr_rtl_0" 
+        Info (286033): Parameter OPERATION_MODE set to DUAL_PORT
+        Info (286033): Parameter WIDTH_A set to 32
+        Info (286033): Parameter WIDTHAD_A set to 10
+        Info (286033): Parameter NUMWORDS_A set to 1024
+        Info (286033): Parameter WIDTH_B set to 32
+        Info (286033): Parameter WIDTHAD_B set to 10
+        Info (286033): Parameter NUMWORDS_B set to 1024
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_REG_B set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_B set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_B set to NONE
+        Info (286033): Parameter ADDRESS_REG_B set to CLOCK0
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+        Info (286033): Parameter RAM_BLOCK_TYPE set to M9K
+        Info (286033): Parameter INIT_FILE set to db/processor_system.ram0_instr_mem_8ff0214b.hdl.mif
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "data_mem:datamem|ram_rtl_0" 
+        Info (286033): Parameter OPERATION_MODE set to SINGLE_PORT
+        Info (286033): Parameter WIDTH_A set to 32
+        Info (286033): Parameter WIDTHAD_A set to 10
+        Info (286033): Parameter NUMWORDS_A set to 1024
+        Info (286033): Parameter OUTDATA_REG_A set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_A set to NONE
+        Info (286033): Parameter READ_DURING_WRITE_MODE_PORT_A set to OLD_DATA
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+        Info (286033): Parameter RAM_BLOCK_TYPE set to M9K
+Info (12130): Elaborated megafunction instantiation "instr_mem:instmem|altsyncram:reg_instr_rtl_0"
+Info (12133): Instantiated megafunction "instr_mem:instmem|altsyncram:reg_instr_rtl_0" with the following parameter:
+    Info (12134): Parameter "OPERATION_MODE" = "DUAL_PORT"
+    Info (12134): Parameter "WIDTH_A" = "32"
+    Info (12134): Parameter "WIDTHAD_A" = "10"
+    Info (12134): Parameter "NUMWORDS_A" = "1024"
+    Info (12134): Parameter "WIDTH_B" = "32"
+    Info (12134): Parameter "WIDTHAD_B" = "10"
+    Info (12134): Parameter "NUMWORDS_B" = "1024"
+    Info (12134): Parameter "ADDRESS_ACLR_A" = "NONE"
+    Info (12134): Parameter "OUTDATA_REG_B" = "UNREGISTERED"
+    Info (12134): Parameter "ADDRESS_ACLR_B" = "NONE"
+    Info (12134): Parameter "OUTDATA_ACLR_B" = "NONE"
+    Info (12134): Parameter "ADDRESS_REG_B" = "CLOCK0"
+    Info (12134): Parameter "INDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "WRCONTROL_ACLR_A" = "NONE"
+    Info (12134): Parameter "RAM_BLOCK_TYPE" = "M9K"
+    Info (12134): Parameter "INIT_FILE" = "db/processor_system.ram0_instr_mem_8ff0214b.hdl.mif"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_arl1.tdf
+    Info (12023): Found entity 1: altsyncram_arl1 File: C:/RISC-V/RISC-V_processor_git1/db/altsyncram_arl1.tdf Line: 27
+Info (12130): Elaborated megafunction instantiation "data_mem:datamem|altsyncram:ram_rtl_0"
+Info (12133): Instantiated megafunction "data_mem:datamem|altsyncram:ram_rtl_0" with the following parameter:
+    Info (12134): Parameter "OPERATION_MODE" = "SINGLE_PORT"
+    Info (12134): Parameter "WIDTH_A" = "32"
+    Info (12134): Parameter "WIDTHAD_A" = "10"
+    Info (12134): Parameter "NUMWORDS_A" = "1024"
+    Info (12134): Parameter "OUTDATA_REG_A" = "UNREGISTERED"
+    Info (12134): Parameter "ADDRESS_ACLR_A" = "NONE"
+    Info (12134): Parameter "OUTDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "READ_DURING_WRITE_MODE_PORT_A" = "OLD_DATA"
+    Info (12134): Parameter "INDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "WRCONTROL_ACLR_A" = "NONE"
+    Info (12134): Parameter "RAM_BLOCK_TYPE" = "M9K"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_bca1.tdf
+    Info (12023): Found entity 1: altsyncram_bca1 File: C:/RISC-V/RISC-V_processor_git1/db/altsyncram_bca1.tdf Line: 27
+Warning (12241): 4 hierarchies have connectivity warnings - see the Connectivity Checks report folder
+Info (13000): Registers with preset signals will power-up high File: C:/RISC-V/RISC-V_processor_git1/uart_tx_working.sv Line: 38
+Info (13003): DEV_CLRn pin will set, and not reset, register with preset signal due to NOT Gate Push-Back
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 13 registers lost all their fanouts during netlist optimizations.
+Info (144001): Generated suppressed messages file C:/RISC-V/RISC-V_processor_git1/output_files/processor_system.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 16 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "sw_i[0]" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 5
+    Warning (15610): No output dependent on input pin "sw_i[1]" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 5
+    Warning (15610): No output dependent on input pin "sw_i[2]" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 5
+    Warning (15610): No output dependent on input pin "sw_i[3]" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 5
+    Warning (15610): No output dependent on input pin "sw_i[4]" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 5
+    Warning (15610): No output dependent on input pin "sw_i[5]" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 5
+    Warning (15610): No output dependent on input pin "sw_i[6]" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 5
+    Warning (15610): No output dependent on input pin "sw_i[7]" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 5
+    Warning (15610): No output dependent on input pin "sw_i[8]" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 5
+    Warning (15610): No output dependent on input pin "sw_i[9]" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 5
+    Warning (15610): No output dependent on input pin "sw_i[10]" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 5
+    Warning (15610): No output dependent on input pin "sw_i[11]" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 5
+    Warning (15610): No output dependent on input pin "sw_i[12]" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 5
+    Warning (15610): No output dependent on input pin "sw_i[13]" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 5
+    Warning (15610): No output dependent on input pin "sw_i[14]" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 5
+    Warning (15610): No output dependent on input pin "sw_i[15]" File: C:/RISC-V/RISC-V_processor_git1/processor_system.sv Line: 5
+Info (21057): Implemented 5776 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 20 input pins
+    Info (21059): Implemented 20 output pins
+    Info (21061): Implemented 5672 logic cells
+    Info (21064): Implemented 64 RAM segments
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 32 warnings
+    Info: Peak virtual memory: 4858 megabytes
+    Info: Processing ended: Thu Oct 16 19:25:39 2025
+    Info: Elapsed time: 00:00:18
+    Info: Total CPU time (on all processors): 00:00:27
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in C:/RISC-V/RISC-V_processor_git1/output_files/processor_system.map.smsg.
+
+

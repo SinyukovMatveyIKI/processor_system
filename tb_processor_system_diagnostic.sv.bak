@@ -1,0 +1,170 @@
+`timescale 1ns/1ps 
+
+module tb_processor_system_diagnostic();
+
+  // Сигналы тестбенча
+  reg clk_i;
+  reg resetn;
+  reg [15:0] sw_i;
+  wire [3:0]  led_o;
+  wire [6:0]  hex_led_o;
+  wire [7:0]  hex_sel_o;
+  reg        rx_i;
+  wire        tx_o;
+
+  // DUT
+  processor_system DUT(
+    .clk_i(clk_i),
+    .resetn_i(resetn),
+    .sw_i(sw_i),
+    .led_o(led_o),
+    .hex_led_o(hex_led_o),
+    .hex_sel_o(hex_sel_o),
+    .rx_i(rx_i),
+    .tx_o(tx_o)
+  );
+
+  // Генератор такта (50 MHz)
+  initial begin
+    clk_i = 0;
+    forever #10 clk_i = ~clk_i; // <-- 50 MHz, период 20 ns
+  end
+
+  // Печатаем первые два posedge для проверки периода
+  integer _edge_cnt;
+  initial begin
+    _edge_cnt = 0;
+  end
+  always @(posedge clk_i) begin
+    _edge_cnt = _edge_cnt + 1;
+    if (_edge_cnt == 1) $display("[%0t] TB: first posedge", $time);
+    if (_edge_cnt == 2) $display("[%0t] TB: second posedge (half-period measured = %0t ns)", $time, $time - $time);
+    // (Вместо сложных вычислений — просто убедимся что posedge происходят)
+  end
+
+  // Сброс
+  initial begin
+    resetn = 0;
+    rx_i = 1'b1;
+    sw_i = 16'h0000;
+    #1000;
+    resetn = 1;
+    $display("[%0t] RESET: released", $time);
+  end
+
+  // Основной тест - ДИАГНОСТИКА
+  initial begin
+    $display("=== STARTING DIAGNOSTICS ===");
+    
+    // Ждем после сброса
+    #5000;
+    
+    // Тест 1: Проверка выполнения инструкций
+    $display("=== TEST 1: INSTRUCTION EXECUTION ===");
+    monitor_instructions(100); // Мониторим 100 тактов
+    
+    // Тест 2: Проверка простой записи в память
+    $display("=== TEST 2: MEMORY ACCESS ===");
+    #10000;
+    
+    // Тест 3: Проверка UART TX
+    $display("=== TEST 3: UART TX BASIC TEST ===");
+    uart_tx_basic_test();
+    
+    $display("=== DIAGNOSTICS COMPLETE ===");
+    #100000;
+    $finish;
+  end
+
+  // Мониторинг выполнения инструкций
+  task monitor_instructions;
+    input integer cycles;
+    integer i;
+    begin
+      $display("Monitoring %0d cycles for instruction execution...", cycles);
+      for (i = 0; i < cycles; i = i + 1) begin
+        @(posedge clk_i);
+        if (resetn) begin
+          // Логируем изменения PC
+          if (DUT.IM_A !== 0) begin
+            $display("[%0t] PC=0x%08h, INSTR=0x%08h", $time, DUT.IM_A, DUT.IM_RD);
+          end
+        end
+      end
+    end
+  endtask
+
+  // Базовый тест UART TX
+  task uart_tx_basic_test;
+    begin
+      $display("Checking UART TX activity for 10000 cycles...");
+      #100000; // 100us
+      
+      // Проверяем, была ли активность на TX
+      if ($time > 1100000) begin // После начального сброса
+        $display("UART TX state: %b", tx_o);
+        if (tx_o === 1'b1) begin
+          $display("UART TX is idle (high) - no transmission detected");
+        end else begin
+          $display("UART TX is active (low) - transmission in progress");
+        end
+      end
+    end
+  endtask
+
+  // Мониторинг всех записей в память
+  always @(posedge clk_i) begin
+    if (resetn && DUT.lsu_mem_req && DUT.lsu_mem_we) begin
+      $display("[%0t] MEM_WRITE: addr=0x%08h, data=0x%08h, be=%4b", 
+               $time, DUT.lsu_mem_addr, DUT.lsu_mem_wd, DUT.lsu_mem_be);
+    end
+  end
+
+  // Проверка, какой именно сброс активен
+  always @(posedge clk_i) begin
+    if ($time > 1000000 && DUT.rst) begin
+        $display("[%0t] DEBUG: rst_i=%b, DUT.rst=%b", $time, resetn, DUT.rst);
+    end
+  end
+
+  // Мониторинг всех чтений из памяти
+  always @(posedge clk_i) begin
+    if (resetn && DUT.lsu_mem_req && !DUT.lsu_mem_we) begin
+      $display("[%0t] MEM_READ: addr=0x%08h", $time, DUT.lsu_mem_addr);
+    end
+  end
+
+  // Мониторинг состояния ядра
+  always @(posedge clk_i) begin
+    if (resetn) begin
+      static reg [3:0] last_led = 4'b0;
+      if (led_o !== last_led) begin
+        $display("[%0t] CORE_STATE: LED changed from %4b to %4b", $time, last_led, led_o);
+        last_led <= led_o;
+      end
+    end
+  end
+  
+  // Добавьте в тестбенч:
+  always @(posedge clk_i) begin
+    if (DUT.rst) begin
+        $display("[%0t] WARNING: Internal reset is active!", $time);
+    end
+  end
+
+
+  // Аварийный таймаут
+  initial begin
+    #10000000; // 10ms
+    $display("[%0t] SIMULATION TIMEOUT - PROCESSOR MAY BE HALTED", $time);
+    $display("DIAGNOSIS: Processor not executing expected program");
+    $finish;
+  end
+
+  // Дамп VCD
+  initial begin
+    $dumpfile("riscv_diagnostic.vcd");
+    $dumpvars(0, tb_riscv_unit_diagnostic);
+  end
+
+endmodule
